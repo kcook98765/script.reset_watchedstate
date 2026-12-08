@@ -75,6 +75,43 @@ class EngineTests(unittest.TestCase):
                          ["scheduled","startup","manual","manual"])
         self.assertEqual(self.dialog.textviewer.call_count,2)
 
+    def test_live_automatic_status_and_preflight_without_library_access(self):
+        status = lambda: self.mod.automatic_status(self.addon)
+        self.assertEqual(status(), "dry_run")
+        self.assertTrue(self.mod.automatic_ready(self.addon))
+        self.settings["active"] = False
+        self.assertEqual(status(), "inactive")
+        self.settings.update(active=True, auto_enabled=False)
+        self.assertEqual(status(), "disabled")
+        self.settings.update(auto_enabled=True, mediascope=3)
+        self.assertEqual(status(), "invalid")
+        self.settings.update(mediascope=2, dryrun=False)
+        self.assertEqual(status(), "needs_approval")
+        self.assertFalse(self.mod.automatic_ready(self.addon))
+        self.permit()
+        self.assertEqual(status(), "approved")
+        self.player.isPlaying.return_value = True
+        self.assertEqual(status(), "playback")
+        self.collect.assert_not_called()
+        self.write.assert_not_called()
+        self.dialog.assert_not_called()
+
+    def test_menu_exposes_missing_approval_without_running(self):
+        self.settings["dryrun"] = False
+        self.dialog.select.return_value = 8
+        self.addon.getLocalizedString = str
+        self.mod.main(["menu"])
+        self.dialog.ok.assert_called_once_with("32093", "32097")
+        self.collect.assert_not_called()
+
+    def test_automatic_playback_after_a_write_consumes_attempt(self):
+        self.permit()
+        self.collect.return_value = [self.item, dict(self.item, id=6)]
+        self.write.side_effect = lambda _: setattr(self.player.isPlaying, "return_value", True)
+        self.assertEqual(self.mod.run("startup"), "interrupted")
+        self.write.assert_called_once_with(self.item)
+        self.assertEqual(self.journal().list_runs()[0]["status"], "interrupted")
+
     def test_manual_write_records_pending_before_rpc_and_observes_after(self):
         self.settings["dryrun"]=False
         def inspect(_):

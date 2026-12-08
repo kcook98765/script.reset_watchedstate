@@ -7,7 +7,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
-from lib.maintenance_app import revoke_changed_policy, run
+from lib.maintenance_app import automatic_ready, revoke_changed_policy, run
 from lib.maintenance_scheduler import AttemptState, read_schedule, run_loop
 
 
@@ -28,6 +28,7 @@ def main():
         settings=lambda: read_schedule(xbmcaddon.Addon(addon_id)),
         playing=lambda: xbmc.Player().isPlaying(),
         attempt=run,
+        ready=lambda: automatic_ready(xbmcaddon.Addon(addon_id)),
         state=AttemptState(os.path.join(profile, "maintenance-schedule.json")),
         notify=lambda: xbmcgui.Dialog().notification(
             addon.getAddonInfo("name"), addon.getLocalizedString(32050)

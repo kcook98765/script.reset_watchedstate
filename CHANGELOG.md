@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.8
+
+- Keep a pending automatic startup run eligible until the add-on can safely start it.
+- Make automatic maintenance status and common reasons for waiting visible in the maintenance menu.
+- Document setup order, dry-run verification, playback deferral, and how manual background runs differ from unattended runs.
+
 ## 0.0.7
 - Replace the inherited icon with original artwork. No changes to reset logic, settings, or history.
 
