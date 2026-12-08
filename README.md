@@ -80,8 +80,8 @@ an automatic run is eligible when due, or why the service is waiting.
 Choosing it does not run maintenance or grant permission. Use **Authorize
 automatic resets** only when you want to allow real automatic writes.
 
-On **0.0.8**, the same status command is the last item in the English
-maintenance menu, labeled **Automatic write authorization**.
+Avoid installing **0.0.8**: a label bug makes the read-only status command easy
+to confuse with the separate authorization action.
 
 Starting with **0.0.8**, a due startup run can wait for authorization,
 playback to end, or another run to finish without using up its chance.
