@@ -1,114 +1,134 @@
-import sys
+"""Reset watched movies through Kodi's local JSON-RPC API."""
+from datetime import datetime, timedelta
+import json
+
 import xbmc
 import xbmcaddon
 import xbmcgui
-from datetime import datetime, timedelta
-import time
-import json
-
-ADDON = xbmcaddon.Addon()
-ADDONID = ADDON.getAddonInfo('id')
-ADDONNAME = ADDON.getAddonInfo('name')
-LANGUAGE = ADDON.getLocalizedString
-DIALOG = xbmcgui.Dialog()
-
-def getSettings():
-    build_all = xbmc.getInfoLabel('System.BuildVersionShort')
-    build_split = build_all.split('-')
-    build = float(build_split[0])
-    if float(build) >= 20.0:
-        # read settings for v20
-        SETTINGS = xbmcaddon.Addon().getSettings()
-        getSettings.active = SETTINGS.getBool('active')
-        getSettings.dryrun = SETTINGS.getBool('dryrun')
-        getSettings.number_of_days = SETTINGS.getInt('numberofdays')
-        getSettings.prevent = SETTINGS.getBool('preventdialog')
-    else:
-        # read settings for v19
-        getSettings.active = ADDON.getSettingBool('active')
-        getSettings.dryrun = ADDON.getSettingBool('dryrun')
-        getSettings.number_of_days = ADDON.getSettingInt('numberofdays')
-        getSettings.prevent = ADDON.getSettingBool('preventdialog')
-
-def getCurrentDate():
-    now = datetime.now()
-    return now
-
-def getFakeDate():
-    # this is only use for testing purposes
-    now = datetime.now()
-    now2 = now + timedelta(days=3)
-    return now2
 
 
-def getJSON():
-    # this is the json we work with
-    # the output contains movielabel, movie-id, lastplayed and playcount
-    response = xbmc.executeJSONRPC('{"jsonrpc": "2.0", "method": "VideoLibrary.GetMovies", "params": { "properties" : [ "lastplayed", "playcount" ], "sort": { "order": "ascending", "method": "label", "ignorearticle": true } }, "id": "libMovies"}')
-    data = json.loads(response)
-    return data
+class KodiRPCError(Exception):
+    pass
 
+
+def rpc(method, params):
+    request = {"jsonrpc": "2.0", "method": method, "params": params, "id": 1}
+    try:
+        response = json.loads(xbmc.executeJSONRPC(json.dumps(request)))
+    except (TypeError, ValueError, RuntimeError) as error:
+        raise KodiRPCError(method) from error
+    if not isinstance(response, dict) or "error" in response or "result" not in response:
+        raise KodiRPCError(method)
+    return response["result"]
+
+
+def get_movies():
+    result = rpc("VideoLibrary.GetMovies", {
+        "properties": ["lastplayed", "playcount"],
+        "sort": {"order": "ascending", "method": "label", "ignorearticle": True},
+    })
+    if not isinstance(result, dict) or not isinstance(result.get("movies", []), list):
+        raise KodiRPCError("VideoLibrary.GetMovies")
+    movies = result.get("movies", [])
+    # Kodi omits the movies key for an empty library. Do not mistake an
+    # incomplete nonempty result for a trustworthy preview.
+    limits = result.get("limits", {})
+    if not isinstance(limits, dict) or limits.get("total", len(movies)) != len(movies):
+        raise KodiRPCError("VideoLibrary.GetMovies")
+    return movies
+
+
+def eligible_movies(movies, cutoff):
+    eligible = []
+    seen = set()
+    for movie in movies:
+        if not isinstance(movie, dict):
+            continue
+        count, movie_id = movie.get("playcount"), movie.get("movieid")
+        last_played = movie.get("lastplayed")
+        if (type(count) is not int or count < 1 or type(movie_id) is not int
+                or movie_id < 1 or movie_id in seen or not last_played):
+            continue
+        try:
+            parsed = datetime.fromisoformat(last_played)
+        except (TypeError, ValueError):
+            continue
+        if parsed.tzinfo is not None or parsed >= cutoff:
+            continue
+        seen.add(movie_id)
+        eligible.append((movie_id, str(movie.get("label") or movie_id), last_played))
+    return eligible
+
+
+def describe(movies):
+    return "\n".join(f"{label} ({last_played})" for _, label, last_played in movies)
 
 
 def main():
-    list_of_movies = ()
-    getSettings()
-    #date = getFakeDate()
-    date = getCurrentDate()
-    data = getJSON()
+    addon = xbmcaddon.Addon("script.reset_watchedstate")
+    title = addon.getAddonInfo("name")
+    language = addon.getLocalizedString
+    dialog = xbmcgui.Dialog()
 
-    if not getSettings.active:
-        DIALOG.ok(ADDONNAME, LANGUAGE(32001))
-        sys.exit(0)
-    else:
-        if not getSettings.dryrun and not getSettings.prevent:
-            ret = DIALOG.yesno(LANGUAGE(32005), LANGUAGE(32006))
-            if not ret:
-                sys.exit(0)
+    # Use the settings API, not a parsed Kodi version string.
+    settings = addon.getSettings() if hasattr(addon, "getSettings") else None
+    get_bool = settings.getBool if settings is not None else addon.getSettingBool
+    get_int = settings.getInt if settings is not None else addon.getSettingInt
+    if not get_bool("active"):
+        dialog.ok(title, language(32001))
+        return
+    dry_run = get_bool("dryrun")
+    hide_info = get_bool("preventdialog")
+    days = get_int("numberofdays")
+    if not 0 <= days <= 36500:
+        dialog.ok(title, language(32015))
+        return
 
-    if getSettings.dryrun and not getSettings.prevent:
-        DIALOG.ok(ADDONNAME, LANGUAGE(32002))
+    cutoff = datetime.now() - timedelta(days=days)
+    try:
+        movies = eligible_movies(get_movies(), cutoff)
+    except KodiRPCError:
+        xbmc.log("Reset Watchedstate: could not read the movie library", xbmc.LOGERROR)
+        dialog.ok(title, language(32012))
+        return
+    if not movies:
+        if not hide_info:
+            dialog.ok(title, language(32003))
+        return
 
+    if dry_run:
+        dialog.textviewer(language(32002).format(len(movies)), describe(movies))
+        return
 
+    # Informational dialogs can be hidden, but never the write confirmation.
+    if not dialog.yesno(title, language(32006).format(len(movies), days)):
+        return
+    try:
+        # The library can change while the confirmation is onscreen. Do not
+        # reset an item that was replayed, removed, or relabeled in the interim.
+        current = set(eligible_movies(get_movies(), cutoff))
+    except KodiRPCError:
+        xbmc.log("Reset Watchedstate: could not recheck the movie library", xbmc.LOGERROR)
+        dialog.ok(title, language(32012))
+        return
 
-    # for every movie item
-    # that`s not the movie-id
-    for movie in data['result']['movies']:
-        # get lastplayed date and modify it
-        last_p = movie['lastplayed']
-        # get movie-id
-        movieid = movie['movieid']
-        # get movie label
-        label = movie['label']
-
-        # if lastplayed value is not empty
-        xbmc.log("Reset_Watchedstate Checking: " + label, level=xbmc.LOGDEBUG)
-        if not last_p:
+    updated = failed = changed = 0
+    for movie in movies:
+        if movie not in current:
+            changed += 1
             continue
-        xbmc.log("Reset_Watchedstate last_played:: " + last_p, level=xbmc.LOGDEBUG)
-        # format string to date
+        movie_id = movie[0]
         try:
-            last_date = datetime.strptime(last_p, "%Y-%m-%d %H:%M:%S")
-        except TypeError:
-            last_date = datetime(*(time.strptime(last_p, "%Y-%m-%d %H:%M:%S")[0:6]))
-        # add 365 to lasteplayed date
-        lastp_plus_year = last_date + timedelta(days=getSettings.number_of_days)
-        xbmc.log("Reset_Watchedstate plus one year: " + str(lastp_plus_year), level=xbmc.LOGDEBUG)
-        # check if lastplayed + 'number_of_days' is lower than then the current date
-        if lastp_plus_year < date:
-            xbmc.log("Reset_Watchedstate added: " + str(movie['label']), level=xbmc.LOGDEBUG)
-            #ans=movie['label']
-            list_of_movies = list_of_movies + (movie['label'], )
-            if not getSettings.dryrun:
-                set = xbmc.executeJSONRPC('{"jsonrpc": "2.0", "method": "VideoLibrary.SetMovieDetails", "params": { "movieid": %d, "playcount": 0, "lastplayed": "" }, "id": "libMovies"}' %movieid)
-                xbmc.log("Reset_Watchedstate: " + str(set), level=xbmc.LOGDEBUG)
+            result = rpc("VideoLibrary.SetMovieDetails", {
+                "movieid": movie_id, "playcount": 0, "lastplayed": "",
+            })
+            if result != "OK":
+                raise KodiRPCError("VideoLibrary.SetMovieDetails")
+        except KodiRPCError:
+            failed += 1
+            xbmc.log(f"Reset Watchedstate: reset failed for movie ID {movie_id}", xbmc.LOGERROR)
         else:
-            xbmc.log("Reset_Watchedstate no movie added", level=xbmc.LOGDEBUG)
+            updated += 1
 
-    if not list_of_movies:
-        if not getSettings.prevent:
-            DIALOG.ok(ADDONNAME, LANGUAGE(32003))
-        else:
-            sys.exit(0)
-    else:
-        DIALOG.ok(ADDONNAME, LANGUAGE(32004) +str(list_of_movies))
+    if not hide_info or failed or changed:
+        dialog.ok(title, language(32004).format(updated, failed, changed))

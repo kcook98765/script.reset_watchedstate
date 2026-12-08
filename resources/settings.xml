@@ -27,6 +27,7 @@
 				<setting help="32009" id="numberofdays" label="32502" type="integer" parent="active">
 					<level>0</level>
 					<default>9999</default>
+					<constraints><minimum>0</minimum><maximum>36500</maximum></constraints>
 					<control type="edit" format="integer">
 						<heading>32502</heading>
 					</control>
