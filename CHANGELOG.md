@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.0.8 (unreleased)
+## 0.0.8
 
 - Keep a pending automatic startup run eligible until the add-on can safely start it.
 - Make automatic maintenance status and common reasons for waiting visible in the maintenance menu.

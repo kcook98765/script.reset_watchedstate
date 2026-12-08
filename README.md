@@ -74,7 +74,7 @@ give the last automatic attempt at least five minutes before restarting,
 then wait through the delay with playback stopped. **Run now** can verify
 the filter independently, but it doesn’t test automatic scheduling.
 
-The **0.0.8 candidate** adds **Automatic maintenance status**
+Version **0.0.8** adds **Automatic maintenance status**
 to the menu. It shows whether current settings allow an automatic run when
 due, or why the service is waiting. A due startup run can wait for
 authorization, playback to end, or another run to finish without using up
