@@ -79,13 +79,13 @@ def defer_playback(addon):
 
 
 AUTOMATIC_STATUS = {
-    "inactive": 32094,
-    "disabled": 32095,
-    "invalid": 32096,
-    "needs_approval": 32097,
-    "playback": 32098,
-    "dry_run": 32099,
-    "approved": 32100,
+    "inactive": 32102,
+    "disabled": 32103,
+    "invalid": 32104,
+    "needs_approval": 32105,
+    "playback": 32106,
+    "dry_run": 32107,
+    "approved": 32108,
 }
 
 
@@ -322,7 +322,7 @@ def main(args=None):
     lang = addon.getLocalizedString
     if command == "menu":
         actions = ("run", "background", "last", "history", "authorize", "cancel", "cleanup", "settings", "automatic_status")
-        labels = [lang(n) for n in range(32083, 32091)] + [lang(32093)]
+        labels = [lang(n) for n in range(32083, 32091)] + [lang(32101)]
         index = dialog.select(addon.getAddonInfo("name"), labels)
         if index >= 0:
             return main([actions[index]])
@@ -330,7 +330,7 @@ def main(args=None):
     if command == "settings":
         addon.openSettings()
     elif command == "automatic_status":
-        dialog.ok(lang(32093), lang(AUTOMATIC_STATUS[automatic_status(addon)]))
+        dialog.ok(lang(32101), lang(AUTOMATIC_STATUS[automatic_status(addon)]))
     elif command == "authorize":
         approve_automatic(addon, dialog)
     else:

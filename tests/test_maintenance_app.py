@@ -101,7 +101,7 @@ class EngineTests(unittest.TestCase):
         self.dialog.select.return_value = 8
         self.addon.getLocalizedString = str
         self.mod.main(["menu"])
-        self.dialog.ok.assert_called_once_with("32093", "32097")
+        self.dialog.ok.assert_called_once_with("32101", "32105")
         self.collect.assert_not_called()
 
     def test_automatic_playback_after_a_write_consumes_attempt(self):

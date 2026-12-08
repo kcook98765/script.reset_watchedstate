@@ -250,34 +250,34 @@ msgctxt "#32094"
 msgid "Open maintenance menu"
 msgstr ""
 
-msgctxt "#32093"
+msgctxt "#32101"
 msgid "Automatic maintenance status"
 msgstr ""
 
-msgctxt "#32094"
+msgctxt "#32102"
 msgid "Waiting: enable the add-on in settings."
 msgstr ""
 
-msgctxt "#32095"
+msgctxt "#32103"
 msgid "Waiting: enable automatic maintenance in settings."
 msgstr ""
 
-msgctxt "#32096"
+msgctxt "#32104"
 msgid "Waiting: choose a valid media scope and cutoff."
 msgstr ""
 
-msgctxt "#32097"
+msgctxt "#32105"
 msgid "Waiting: authorize automatic resets for the current media scope and cutoff, or enable Dry run."
 msgstr ""
 
-msgctxt "#32098"
+msgctxt "#32106"
 msgid "Waiting for playback to finish."
 msgstr ""
 
-msgctxt "#32099"
+msgctxt "#32107"
 msgid "Eligible when due: Dry run. No watched states will change."
 msgstr ""
 
-msgctxt "#32100"
+msgctxt "#32108"
 msgid "Eligible when due: automatic resets are authorized for the current media scope and cutoff."
 msgstr ""

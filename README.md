@@ -74,15 +74,19 @@ give the last automatic attempt at least five minutes before restarting,
 then wait through the delay with playback stopped. **Run now** can verify
 the filter independently, but it doesn’t test automatic scheduling.
 
-Version **0.0.8** adds a read-only automatic maintenance status dialog.
-In the English interface, open **Maintenance history → Open maintenance
-menu** and select the last item, labeled **Automatic write authorization**.
-It shows whether an automatic run is eligible or why the service is waiting.
-It is separate from **Authorize automatic resets**, which grants permission
-to change watched state. A due startup run can wait for
-authorization, playback to end, or another run to finish without using up
-its chance. The five-minute restart guard still applies to recorded
-attempts. Status is not proof of a completed run; check history for that.
+In **0.0.9**, open **Configure → Maintenance history → Open maintenance
+menu → Automatic maintenance status**. This read-only dialog shows whether
+an automatic run is eligible when due, or why the service is waiting.
+Choosing it does not run maintenance or grant permission. Use **Authorize
+automatic resets** only when you want to allow real automatic writes.
+
+Avoid installing **0.0.8**: a label bug makes the read-only status command easy
+to confuse with the separate authorization action.
+
+Starting with **0.0.8**, a due startup run can wait for authorization,
+playback to end, or another run to finish without using up its chance.
+The five-minute restart guard still applies to recorded attempts. To verify
+a run actually completed, check **Browse maintenance history**.
 
 If it still doesn’t run, report the add-on and Kodi versions, device and OS,
 whether dry run was on or automatic writes were authorized, startup delay
@@ -129,12 +133,12 @@ maintenance is off by default.
 
 ### Automatic maintenance status
 
-This example shows a run waiting because Dry run is off and automatic
+This 0.0.9 example shows a run waiting because Dry run is off and automatic
 resets have not been authorized for the selected scope and cutoff. The
 status dialog is read-only. Turn on **Dry run** and select **OK** in settings
 to preview without granting write permission.
 
-![Kodi 21.3 status dialog showing that automatic maintenance is waiting for authorization or Dry run](docs/screenshots/automatic-maintenance-status.png)
+![Kodi 21.3 status dialog showing that automatic maintenance is waiting for authorization or Dry run](resources/screenshots/automatic-maintenance-status.png)
 
 ## Development
 

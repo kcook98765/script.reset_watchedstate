@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.9
+
+- Fix the label for the read-only Automatic maintenance status dialog. Checking status does not authorize any resets.
+- Keep the status labels separate from settings labels in English and German. Existing settings, approvals, history and scheduling behavior are unchanged.
+
 ## 0.0.8
 
 - Keep a pending automatic startup run eligible until the add-on can safely start it.
