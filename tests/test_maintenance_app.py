@@ -1,0 +1,139 @@
+import importlib
+from pathlib import Path
+import sys
+import tempfile
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+from lib.maintenance_history import Journal
+from lib.maintenance_rpc import RPCError
+
+
+class EngineTests(unittest.TestCase):
+    def setUp(self):
+        d = tempfile.TemporaryDirectory()
+        self.addCleanup(d.cleanup)
+        self.base = Path(d.name)
+        settings = dict(active=True, dryrun=True, mediascope=2, numberofdays=21,
+                        auto_enabled=True, auto_defer_playback=True,
+                        auto_write_policy="", history_days=90, history_mb=50,
+                        preventdialog=True)
+        self.settings = settings
+        self.addon = SimpleNamespace(
+            getAddonInfo=lambda key: str(self.base) if key == "profile" else "Fixture",
+            getLocalizedString=lambda key: "{} {} {} {} {} {} {}" if key == 32081 else
+                {32002:"{}",32006:"{} {}",32004:"{} {} {}",32016:"{}",32070:"{} of {}; {} remaining",
+                 32073:"{} {} {} {}"}.get(key,"Fixture"),
+            getSettingBool=settings.__getitem__,getSettingInt=settings.__getitem__,
+            getSettingString=settings.__getitem__,setSettingString=settings.__setitem__)
+        self.dialog = Mock()
+        self.dialog.yesno.return_value = True
+        self.player = Mock()
+        self.player.isPlaying.return_value = False
+        self.monitor = Mock()
+        self.monitor.abortRequested.return_value=False
+        gui = SimpleNamespace(Dialog=lambda:self.dialog,DialogProgress=Mock(),
+                              DialogProgressBG=Mock())
+        gui.DialogProgress.return_value.iscanceled.return_value=False
+        self.gui=gui
+        modules = patch.dict(sys.modules, {
+            "xbmc":SimpleNamespace(Monitor=lambda:self.monitor,Player=lambda:self.player,log=Mock(),
+                                   LOGERROR=4,LOGWARNING=3),
+            "xbmcaddon":SimpleNamespace(Addon=lambda _:self.addon),
+            "xbmcgui":gui,
+            "xbmcvfs":SimpleNamespace(translatePath=lambda x:x)})
+        modules.start()
+        self.addCleanup(modules.stop)
+        self.mod = importlib.reload(importlib.import_module("lib.maintenance_app"))
+        self.item=dict(kind="movie",id=5,label="Fixture movie",title="Fixture movie",file="smb://owner:p@nas/a.mkv",
+                       uniqueid={},playcount=2,lastplayed="2010-01-01 00:00:00")
+        collector=patch.object(self.mod.remote,"collect",return_value=[self.item])
+        self.collect=collector.start()
+        self.addCleanup(collector.stop)
+        current=patch.object(self.mod.remote,"get_current",side_effect=[
+            self.item, dict(self.item,playcount=0,lastplayed="")])
+        self.current=current.start()
+        self.addCleanup(current.stop)
+        reset=patch.object(self.mod.remote,"reset")
+        self.write=reset.start()
+        self.addCleanup(reset.stop)
+
+    def journal(self):
+        return Journal(self.base / "maintenance-history.sqlite3")
+
+    def permit(self):
+        self.settings["dryrun"]=False
+        self.settings["auto_write_policy"]=self.mod.fingerprint((2,21))
+
+    def test_global_preview_all_modes(self):
+        for trigger,bg in (("manual",False),("manual",True),("startup",True),("scheduled",True)):
+            self.assertEqual(self.mod.run(trigger, bg),"completed")
+        self.write.assert_not_called()
+        self.current.assert_not_called()
+        self.assertEqual([r["trigger"] for r in self.journal().list_runs()],
+                         ["scheduled","startup","manual","manual"])
+        self.assertEqual(self.dialog.textviewer.call_count,2)
+
+    def test_manual_write_records_pending_before_rpc_and_observes_after(self):
+        self.settings["dryrun"]=False
+        def inspect(_):
+            j=self.journal()
+            row=j.list_items(j.list_runs()[0]["run_id"])[0]
+            self.assertEqual(row["status"],"pending")
+            self.assertNotIn("owner:p",str(row))
+        self.write.side_effect=inspect
+        self.assertEqual(self.mod.run(),"completed")
+        self.dialog.yesno.assert_called_once()
+        self.write.assert_called_once_with(self.item)
+        self.assertEqual(self.journal().list_runs()[0]["success"],1)
+
+    def test_policy_change_revokes_previous_authorization(self):
+        self.permit()
+        self.settings["numberofdays"]=22
+        self.assertEqual(self.mod.run("startup"),"blocked")
+        self.assertEqual(self.settings["auto_write_policy"],"unset")
+        self.write.assert_not_called()
+
+    def test_automatic_defers_with_playback(self):
+        self.permit()
+        self.player.isPlaying.return_value=True
+        self.assertEqual(self.mod.run("scheduled"),"deferred")
+        self.write.assert_not_called()
+        self.dialog.assert_not_called()
+
+    def test_scope_change_after_confirmation_or_dryrun_blocks_write(self):
+        self.settings["dryrun"]=False
+        def change(*_):
+            self.settings["dryrun"]=True
+            return True
+        self.dialog.yesno.side_effect=change
+        self.assertEqual(self.mod.run(),"cancelled")
+        self.write.assert_not_called()
+
+    def test_confirmed_change_skips_replayed_media(self):
+        self.settings["dryrun"]=False
+        self.current.side_effect=None
+        self.current.return_value=dict(self.item,playcount=3)
+        self.assertEqual(self.mod.run(),"completed")
+        self.assertEqual(self.journal().list_runs()[0]["skipped"],1)
+        self.write.assert_not_called()
+
+    def test_ambiguous_write_is_never_replayed_or_marked_success(self):
+        self.permit()
+        self.write.side_effect=RPCError("ambiguous acknowledgement")
+        self.assertEqual(self.mod.run("startup"),"partial")
+        self.write.assert_called_once()
+        self.assertEqual(self.journal().list_runs()[0]["uncertain"],1)
+
+    def test_parallel_run_fails_closed(self):
+        with self.mod.lease(self.base) as acquired:
+            self.assertTrue(acquired)
+            self.assertEqual(self.mod.run(),"busy")
+        self.collect.assert_not_called()
+
+    def test_journal_error_before_write_fails_closed(self):
+        self.settings["dryrun"]=False
+        with patch.object(Journal,"add",side_effect=OSError("disk failure")):
+            self.assertEqual(self.mod.run(),"failed")
+        self.write.assert_not_called()

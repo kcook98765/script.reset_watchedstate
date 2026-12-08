@@ -52,5 +52,83 @@
 				</setting>
 			</group>
 		</category>
+		<category id="automation" label="32040">
+			<group id="1">
+				<setting id="auto_enabled" label="32041" type="boolean">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+				</setting>
+				<setting id="auto_startup" label="32042" type="boolean" parent="auto_enabled">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+					<dependencies>
+						<dependency type="enable" setting="auto_enabled">true</dependency>
+					</dependencies>
+				</setting>
+				<setting id="auto_delay" label="32043" type="integer" parent="auto_enabled">
+					<level>0</level>
+					<default>30</default>
+					<constraints><minimum>0</minimum><maximum>3600</maximum></constraints>
+					<control type="edit" format="integer"><heading>32043</heading></control>
+					<dependencies>
+						<dependency type="enable" setting="auto_enabled">true</dependency>
+					</dependencies>
+				</setting>
+				<setting id="auto_interval_hours" label="32044" type="integer" parent="auto_enabled">
+					<level>0</level>
+					<default>24</default>
+					<constraints><minimum>1</minimum><maximum>720</maximum></constraints>
+					<control type="edit" format="integer"><heading>32044</heading></control>
+					<dependencies>
+						<dependency type="enable" setting="auto_enabled">true</dependency>
+					</dependencies>
+				</setting>
+				<setting id="auto_defer_playback" label="32045" type="boolean" parent="auto_enabled">
+					<level>0</level>
+					<default>true</default>
+					<control type="toggle"/>
+					<dependencies>
+						<dependency type="enable" setting="auto_enabled">true</dependency>
+					</dependencies>
+				</setting>
+				<setting id="auto_notify" label="32046" type="boolean" parent="auto_enabled">
+					<level>0</level>
+					<default>false</default>
+					<control type="toggle"/>
+					<dependencies>
+						<dependency type="enable" setting="auto_enabled">true</dependency>
+					</dependencies>
+				</setting>
+				<setting id="auto_write_policy" label="32093" type="string">
+					<level>4</level>
+					<default>unset</default>
+					<constraints><allowempty>true</allowempty></constraints>
+					<control type="edit" format="string"><hidden>true</hidden></control>
+				</setting>
+			</group>
+		</category>
+		<category id="maintenance_history" label="32047">
+			<group id="1">
+				<setting id="open_maintenance_menu" label="32094" type="action">
+					<level>0</level>
+					<data>RunScript(script.reset_watchedstate,menu)</data>
+					<control type="button" format="action"><close>true</close></control>
+				</setting>
+				<setting id="history_days" label="32048" type="integer">
+					<level>0</level>
+					<default>90</default>
+					<constraints><minimum>0</minimum><maximum>36500</maximum></constraints>
+					<control type="edit" format="integer"><heading>32048</heading></control>
+				</setting>
+				<setting id="history_mb" label="32049" type="integer">
+					<level>0</level>
+					<default>50</default>
+					<constraints><minimum>0</minimum><maximum>1024</maximum></constraints>
+					<control type="edit" format="integer"><heading>32049</heading></control>
+				</setting>
+			</group>
+		</category>
 	</section>
 </settings>
