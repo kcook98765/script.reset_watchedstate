@@ -10,7 +10,7 @@ from dataclasses import dataclass
 
 POLL_SECONDS = 15
 RESTART_GUARD_SECONDS = 300
-RETRY_STATUSES = frozenset(("busy", "deferred"))
+RETRY_STATUSES = frozenset(("blocked", "busy", "deferred"))
 
 
 @dataclass(frozen=True)
@@ -70,12 +70,13 @@ class AttemptState:
 
 
 def run_loop(monitor, settings, playing, attempt, state, notify, log,
-             wall_time=time.time, monotonic=time.monotonic):
+             wall_time=time.time, monotonic=time.monotonic, ready=lambda: True):
     """Run due work serially and wait interruptibly between observations.
 
     An attempt is persisted before calling the engine so a crash cannot cause
-    immediate repeated execution. Busy/deferred responses restore the previous
-    state and leave the same event pending.
+    immediate repeated execution. Ineligible work does not consume the event.
+    Blocked, busy, or deferred responses restore the previous state if conditions
+    changed after the preflight.
     """
     started = monotonic()
     startup_pending = True
@@ -106,7 +107,7 @@ def run_loop(monitor, settings, playing, attempt, state, notify, log,
                         trigger = "startup"
                     elif (uptime if elapsed is None else elapsed) >= config.interval_seconds:
                         trigger = "scheduled"
-                if trigger and not (config.defer_playback and playing()):
+                if trigger and not (config.defer_playback and playing()) and ready():
                     if monitor.abortRequested():
                         return
                     state.save(now)

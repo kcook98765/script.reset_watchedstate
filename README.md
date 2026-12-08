@@ -8,38 +8,83 @@ resume points, already-unwatched entries, or entire TV shows at once.
 ## Run manually
 
 1. Try a disposable Kodi profile first, or back up the Kodi video library.
-2. Enable **Activate** in the add-on settings, select movies, TV episodes, or
-   both, and choose the number of days since last play.
-3. Leave **Dry run** enabled and open the add-on to review matches. Only a
-   positive play count and valid Last Played value strictly before the cutoff
+2. Open **Configure** on Reset Watchedstate’s add-on information screen.
+   Enable **Activate**, select movies, TV episodes, or both, and set the age
+   cutoff. Select **OK** to save
+   and close the settings window. Back or Cancel is not a save.
+3. Leave **Dry run** enabled and open the add-on to preview matches. Only
+   watched items with a valid Last Played value strictly before the cutoff
    qualify. Even partial playback may update Kodi’s Last Played value.
-4. To reset, turn **Dry run** off, open the add-on, and confirm. The confirmation
-   is required even with informational messages hidden. A replay or other
-   change while confirmation is open can cause the item to be skipped.
+4. To reset, turn **Dry run** off in settings and select **OK** to save. Open
+   the add-on and confirm. Declining the prompt leaves the library unchanged. An item can be skipped if you replay it
+   or its watched state changes before the reset.
 
-The usual shortcut still runs maintenance. In settings, choose **Maintenance history → Open maintenance menu**. A skin can also open the menu with
+The usual shortcut runs maintenance. For more options, choose **Maintenance
+history → Open maintenance menu** in settings. **Run now** and **Run in
+background** are both manual runs and work with automatic maintenance off.
+The background option only changes how progress is shown. Both require
+confirmation before any reset, even if **Hide informational messages** is on
+or automatic writes are authorized. **Stop the current run** stops at a safe
+boundary; it does not reverse completed resets. Skins can open the menu with
 `RunScript(script.reset_watchedstate,menu)` or history directly with
-`RunScript(script.reset_watchedstate,history)`. The menu supports background
-progress and an explicit **Stop the current run** action. A cancellation takes
-effect at a safe boundary and does not reverse already completed resets.
+`RunScript(script.reset_watchedstate,history)`.
 
 ## Optional automatic maintenance
 
-Automation is **off by default**, including after an upgrade. For an EasyTV
-setup that should recycle older watched episodes, use:
+**Activate** enables the add-on’s maintenance actions. **Enable automatic
+maintenance** separately turns on unattended runs and is off by default.
+**Run at Kodi startup** adds a run after the startup delay; **Repeat interval
+(hours)** schedules later runs while Kodi is open. Turning off the startup
+option does not turn off interval runs.
 
-- **TV episodes only**, **21 days**
-- **Automatic maintenance** enabled, **Run at Kodi startup** enabled
-- Startup delay **30 seconds**, repeat every **24 hours**
-- **Defer while media is playing** on, routine notifications off
-- **Dry run** on at first; check **Maintenance history** after a run
+For an EasyTV setup that should recycle older watched episodes:
 
-Dry run blocks all watched-state changes even after previously authorizing
-automatic writes. When ready for real automatic resets, turn dry run off,
-open the add-on menu, and choose **Authorize automatic resets**. The approval
-is for the chosen scope and age only; changing either requires fresh
-authorization. Manual write confirmation remains separate. Automatic runs do
-not use blocking dialogs.
+1. Turn on **Activate** and **Dry run**, choose **TV episodes only**, and set
+   the cutoff to **21 days**.
+2. Under **Automatic maintenance**, enable automatic maintenance and **Run at
+   Kodi startup**. Start with a **30-second** delay and a **24-hour** repeat
+   interval. Keep **Defer while media is playing** on to wait until playback
+   ends. Select **OK** to save and close the settings window.
+3. The service checks saved settings about every 15 seconds. No restart is
+   needed to apply changes. To test startup itself, wait at least five minutes
+   after any recent automatic attempt, fully quit and reopen Kodi, then allow
+   for the startup delay and one service check. Check **Browse maintenance
+   history** in the maintenance menu for a dry run marked **startup** or
+   **scheduled**, rather than **manual**. The completion notification is
+   optional; turning it off does not disable the run. A dry run changes no
+   watched state, so there is nothing to restore.
+4. Only when you’re happy with the preview, reopen settings, turn **Dry run**
+   off, select **OK** to save, then choose **Authorize automatic resets** in the
+   maintenance menu and confirm **Yes**. No restart is needed to apply
+   authorization. Approval applies only to the current media scope and age
+   cutoff. After changing either,
+   authorize again or switch back to dry run. Approved automatic resets do
+   not show a confirmation dialog; manual resets still do. If a preview just
+   completed, authorizing does not force a second run: it follows your repeat
+   schedule or the next eligible startup.
+
+### If a startup run doesn’t appear
+
+In **0.0.7**, a startup check with dry run off and no matching authorization
+could be skipped without a history entry or notification, yet still count
+against scheduling. A recorded attempt less than five minutes before Kodi
+restarts suppresses the next startup run. To retry on 0.0.7, check the
+settings above, leave dry run on (or explicitly authorize actual resets),
+give the last automatic attempt at least five minutes before restarting,
+then wait through the delay with playback stopped. **Run now** can verify
+the filter independently, but it doesn’t test automatic scheduling.
+
+The **0.0.8 candidate** adds **Automatic maintenance status**
+to the menu. It shows whether current settings allow an automatic run when
+due, or why the service is waiting. A due startup run can wait for
+authorization, playback to end, or another run to finish without using up
+its chance. The five-minute restart guard still applies to recorded
+attempts. Status is not proof of a completed run; check history for that.
+
+If it still doesn’t run, report the add-on and Kodi versions, device and OS,
+whether dry run was on or automatic writes were authorized, startup delay
+and interval, whether playback was active, and the last history entry or
+status message if available. Redact private titles and paths.
 
 ## History, costs and compatibility
 

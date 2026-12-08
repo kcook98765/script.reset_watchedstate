@@ -78,6 +78,38 @@ def defer_playback(addon):
     return addon.getSettingBool("auto_defer_playback") and xbmc.Player().isPlaying()
 
 
+AUTOMATIC_STATUS = {
+    "inactive": 32094,
+    "disabled": 32095,
+    "invalid": 32096,
+    "needs_approval": 32097,
+    "playback": 32098,
+    "dry_run": 32099,
+    "approved": 32100,
+}
+
+
+def automatic_status(addon):
+    """Read live eligibility without consuming a due event or showing UI."""
+    if not addon.getSettingBool("active"):
+        return "inactive"
+    if not addon.getSettingBool("auto_enabled"):
+        return "disabled"
+    selection = policy(addon)
+    if selection[0] not in SCOPES or not 0 <= selection[1] <= 36500:
+        return "invalid"
+    dry = addon.getSettingBool("dryrun")
+    if not dry and not allowed(addon, selection, True):
+        return "needs_approval"
+    if defer_playback(addon):
+        return "playback"
+    return "dry_run" if dry else "approved"
+
+
+def automatic_ready(addon):
+    return automatic_status(addon) in ("dry_run", "approved")
+
+
 def still_same(old, new, cutoff):
     # Do not reset an ID that was reused, a title that changed, or a replay
     # even if its new last-played date still happens to precede the cutoff.
@@ -146,6 +178,7 @@ def _execute(addon, dialog, base, trigger, automatic, background, selection, sco
     progress = None
     counts = {"success": 0, "skipped": 0, "failed": 0, "uncertain": 0}
     finish = "failed"
+    write_attempted = False
     try:
         cutoff = datetime.now() - timedelta(days=days)
         items = remote.collect(scope, cutoff)
@@ -176,7 +209,7 @@ def _execute(addon, dialog, base, trigger, automatic, background, selection, sco
             except FileNotFoundError:
                 pass
             if automatic and defer_playback(addon):
-                finish = "deferred"
+                finish = "interrupted" if write_attempted else "deferred"
                 break
             if not allowed(addon, selection, automatic):
                 finish = "cancelled"
@@ -203,9 +236,13 @@ def _execute(addon, dialog, base, trigger, automatic, background, selection, sco
                     or (automatic and defer_playback(addon))):
                 journal.mark(key, "skipped", error="safety_changed")
                 counts["skipped"] += 1
-                finish = "deferred" if automatic and defer_playback(addon) else "cancelled"
+                if automatic and defer_playback(addon):
+                    finish = "interrupted" if write_attempted else "deferred"
+                else:
+                    finish = "cancelled"
                 break
             try:
+                write_attempted = True
                 remote.reset(item)
                 observed = remote.get_current(item)
                 if observed.get("playcount") != 0 or observed.get("lastplayed") not in ("", None):
@@ -246,7 +283,8 @@ def approve_automatic(addon, dialog):
         dialog.ok(title, lang(32074))
         return
     if dialog.yesno(title, lang(32075).format(lang(32507 + selection[0]), selection[1])):
-        if selection == policy(addon) and addon.getSettingBool("auto_enabled") and not addon.getSettingBool("dryrun"):
+        if (selection == policy(addon) and addon.getSettingBool("active")
+                and addon.getSettingBool("auto_enabled") and not addon.getSettingBool("dryrun")):
             addon.setSettingString("auto_write_policy", fingerprint(selection))
 
 
@@ -283,13 +321,16 @@ def main(args=None):
     dialog = xbmcgui.Dialog()
     lang = addon.getLocalizedString
     if command == "menu":
-        actions = ("run", "background", "last", "history", "authorize", "cancel", "cleanup", "settings")
-        index = dialog.select(addon.getAddonInfo("name"), [lang(n) for n in range(32083, 32091)])
+        actions = ("run", "background", "last", "history", "authorize", "cancel", "cleanup", "settings", "automatic_status")
+        labels = [lang(n) for n in range(32083, 32091)] + [lang(32093)]
+        index = dialog.select(addon.getAddonInfo("name"), labels)
         if index >= 0:
             return main([actions[index]])
         return None
     if command == "settings":
         addon.openSettings()
+    elif command == "automatic_status":
+        dialog.ok(lang(32093), lang(AUTOMATIC_STATUS[automatic_status(addon)]))
     elif command == "authorize":
         approve_automatic(addon, dialog)
     else:

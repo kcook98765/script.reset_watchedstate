@@ -31,7 +31,7 @@ class SchedulerTests(unittest.TestCase):
         self.notifications = []
         self.logs = []
 
-    def run_schedule(self, clock, config=None, playing=lambda: False, statuses=()):
+    def run_schedule(self, clock, config=None, playing=lambda: False, statuses=(), ready=lambda: True):
         statuses = iter(statuses)
 
         def attempt(trigger, background):
@@ -43,7 +43,7 @@ class SchedulerTests(unittest.TestCase):
             clock, config or (lambda: Schedule(True, True, 30, 3600, True, True)),
             playing, attempt, self.state, lambda: self.notifications.append(clock.elapsed),
             self.logs.append, wall_time=lambda: clock.start + clock.elapsed,
-            monotonic=lambda: clock.elapsed,
+            monotonic=lambda: clock.elapsed, ready=ready,
         )
         self.assertTrue(all(0 < seconds <= POLL_SECONDS for seconds in clock.waits))
 
@@ -71,12 +71,36 @@ class SchedulerTests(unittest.TestCase):
         self.assertEqual(self.attempts, [(3600, "scheduled", True)])
         self.assertEqual(self.notifications, [])
 
-    def test_settings_are_reread_and_blocked_attempt_is_consumed(self):
-        clock = Clock(180)
-        self.run_schedule(clock, lambda: Schedule(clock.elapsed >= 90, True, 30, 3600, True, True),
-                          statuses=("blocked",))
-        self.assertEqual(self.attempts, [(90, "startup", True)])
-        self.assertEqual(self.state.load(), 100_090)
+    def test_late_activation_and_authorization_preserve_startup_due_event(self):
+        clock = Clock(140)
+        self.run_schedule(clock, lambda: Schedule(clock.elapsed >= 60, True, 30, 3600, True, True),
+                          ready=lambda: clock.elapsed >= 105)
+        self.assertEqual(self.attempts, [(105, "startup", True)])
+        self.assertEqual(self.state.load(), 100_105)
+
+    def test_unapproved_startup_does_not_write_timestamp_or_notify(self):
+        self.run_schedule(Clock(120), ready=lambda: False)
+        self.assertEqual(self.attempts, [])
+        self.assertIsNone(self.state.load())
+        self.assertEqual(self.notifications, [])
+
+    def test_blocked_after_preflight_rolls_back_and_retries(self):
+        self.run_schedule(Clock(75), statuses=("blocked", "completed"))
+        self.assertEqual(self.attempts, [(30, "startup", True), (45, "startup", True)])
+        self.assertEqual(self.notifications, [45])
+        self.assertEqual(self.state.load(), 100_045)
+
+    def test_interval_due_event_waits_for_approval(self):
+        self.state.save(96_300)
+        clock = Clock(120)
+        self.run_schedule(clock, lambda: Schedule(True, False, 30, 3600, True, True),
+                          ready=lambda: clock.elapsed >= 75)
+        self.assertEqual(self.attempts, [(75, "scheduled", True)])
+
+    def test_interruption_after_write_does_not_replay_startup(self):
+        self.run_schedule(Clock(75), statuses=("interrupted",))
+        self.assertEqual(self.attempts, [(30, "startup", True)])
+        self.assertEqual(self.state.load(), 100_030)
         self.assertEqual(self.notifications, [])
 
     def test_deferred_attempt_restores_timestamp_on_shutdown(self):
