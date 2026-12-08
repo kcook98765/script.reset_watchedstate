@@ -84,5 +84,8 @@ maintenance is off by default.
 Run `python3 -B -m unittest discover -s tests -v` for offline tests. Do not
 qualify actual resets on a personal library. See the [0.0.6 tracker](https://github.com/kcook98765/script.reset_watchedstate/issues/3).
 
+The 0.0.7 icon is [original artwork](artwork/README.md). The Settings
+screenshots show the same interface used by 0.0.7.
+
 Original author: DaVukovic (DaVu). This fork is licensed GPL-2.0-only; see
 [LICENSE.txt](LICENSE.txt).
