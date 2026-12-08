@@ -1,14 +1,15 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<addon id="script.reset_watchedstate" name="Reset Watchedstate" version="0.0.5" provider-name="kcook98765">
+<addon id="script.reset_watchedstate" name="Reset Watchedstate" version="0.0.6" provider-name="kcook98765">
     <requires>
         <import addon="xbmc.python" version="3.0.0"/>
     </requires>
     <extension point="xbmc.python.script" library="addon.py">
     </extension>
+    <extension point="xbmc.service" library="service.py"/>
     <extension point="xbmc.addon.metadata">
         <summary lang="en_GB">Resets the watched-state and the lastplayed-date</summary>
         <summary lang="de_DE">Setzt den gesehen Status automatisiert zurück</summary>
-        <description lang="en_GB">Preview or reset watched movies and optional TV episodes older than a chosen last-played cutoff. Dry run is the default and a reset requires confirmation.</description>
+        <description lang="en_GB">Preview or reset watched movies and optional TV episodes older than a chosen last-played cutoff. Dry run is the default. Manual resets require confirmation; optional unattended resets require separate authorization. Review locally stored maintenance history.</description>
         <description lang="de_DE">Zeigt passende Filme und optional Serienfolgen an oder setzt deren Gesehen-Status nach Ablauf der gewählten Anzahl von Tagen zurück.</description>
         <platform>all</platform>
         <license>GPL-2.0-only</license>

@@ -43,7 +43,7 @@ class ResetTests(unittest.TestCase):
             "xbmcgui": SimpleNamespace(Dialog=lambda: self.dialog)})
         self.modules.start()
         self.addCleanup(self.modules.stop)
-        self.mod = importlib.import_module("lib.reset_watchedstate")
+        self.mod = importlib.import_module("baseline_005")
         self.mod = importlib.reload(self.mod)
         frozen = Mock(wraps=datetime)
         frozen.now.return_value = datetime(2026, 12, 8, 12)

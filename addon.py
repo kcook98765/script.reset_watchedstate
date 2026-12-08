@@ -1,4 +1,4 @@
-from lib import reset_watchedstate
+from lib.maintenance_app import main
 
 if __name__ == "__main__":
-    reset_watchedstate.main()
+    main()
