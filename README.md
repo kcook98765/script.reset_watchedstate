@@ -1,17 +1,21 @@
 # Reset Watchedstate
 
 An unofficial Kodi Omega port of DaVukovic’s Reset Watchedstate. This is a
-manually run Program add-on for movies. It does not change episodes, files,
-resume points, or movies that Kodi already reports as unwatched.
+manually run Program add-on for movies and TV episodes. Movies-only is the
+default. It does not change files, resume points, items Kodi already reports
+as unwatched, or whole TV shows in one operation.
 
 1. Use a disposable library first, or back up your Kodi video library.
 2. Open the add-on’s settings, enable **Activate**, enter the number of days
-   since last play, and keep **Dry run** enabled.
-3. Run the add-on. It lists matching watched movies and the dates Kodi
-   reports. A movie must have a positive play count, a valid last-played
-   timestamp, and be strictly older than the chosen cutoff.
+   since last play, and keep **Dry run** enabled. Set **Media to check** to
+   **TV episodes only** or **Movies and TV episodes** if you want episodes.
+3. Run the add-on. It lists matching watched items and the dates Kodi
+   reports. Episodes include the show, season, and episode when available.
+   An item must have a positive play count, a valid last-played timestamp,
+   and be strictly older than the chosen cutoff.
 4. To apply the reset, disable **Dry run**, run the add-on again, and confirm.
-   The confirmation is mandatory even with informational messages hidden.
+   If episodes match, review the list before the confirmation prompt. The
+   confirmation is mandatory even with informational messages hidden.
    The reset clears play count and last played through Kodi’s JSON-RPC.
    There is no add-on undo. Kodi’s Last Played is not a record of when you
    last completed a film: even partial playback can update it.

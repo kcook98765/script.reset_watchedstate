@@ -11,12 +11,12 @@ msgid "Script is not activated."
 msgstr "Script ist nicht aktiv."
 
 msgctxt "#32002"
-msgid "Dry run: {} movies match. No changes made."
-msgstr "Testlauf: {} passende Filme. Keine Änderungen."
+msgid "Dry run. Matches: {}. No changes made."
+msgstr "Testlauf. Treffer: {}. Keine Änderungen."
 
 msgctxt "#32003"
-msgid "No watched movies match the age filter."
-msgstr "Keine gesehenen Filme entsprechen dem Altersfilter."
+msgid "No watched items match the age filter."
+msgstr "Keine gesehenen Einträge entsprechen dem Altersfilter."
 
 msgctxt "#32004"
 msgid "Reset: {}. Failed: {}. Skipped because library data changed: {}."
@@ -27,8 +27,8 @@ msgid "Attention"
 msgstr "Achtung"
 
 msgctxt "#32006"
-msgid "Reset the watched status and last-played date for {} movies last played more than {} days ago? This changes your library. Cancel and use Dry run to preview the titles first."
-msgstr "Gesehen-Status und Datum der letzten Wiedergabe für {} Filme zurücksetzen, die vor mehr als {} Tagen abgespielt wurden? Dies ändert die Bibliothek. Für eine Vorschau abbrechen und den Testlauf verwenden."
+msgid "Items to reset: {}. Last played more than {} days ago. This changes your library. Continue?"
+msgstr "Gesehen-Status und Datum der letzten Wiedergabe für {} Einträge zurücksetzen, die vor mehr als {} Tagen abgespielt wurden? Dies ändert die Bibliothek."
 
 #: Activate help text
 msgctxt "#32007"
@@ -42,8 +42,8 @@ msgstr "Passende Filme anzeigen, ohne die Bibliothek zu ändern."
 
 #: Days help text
 msgctxt "#32009"
-msgid "Only watched movies last played more than this many days ago match."
-msgstr "Nur gesehene Filme berücksichtigen, die vor mehr als dieser Anzahl von Tagen abgespielt wurden."
+msgid "Only watched items last played more than this many days ago match."
+msgstr "Nur gesehene Einträge berücksichtigen, die vor mehr als dieser Anzahl von Tagen abgespielt wurden."
 
 #: Preventdialog help text
 msgctxt "#32010"
@@ -71,9 +71,37 @@ msgid "Hide informational messages"
 msgstr "Infomeldungen ausblenden"
 
 msgctxt "#32012"
-msgid "Could not read the movie library. No changes were made."
-msgstr "Die Filmbibliothek konnte nicht gelesen werden. Es wurden keine Änderungen vorgenommen."
+msgid "Could not read the selected video library. No changes were made."
+msgstr "Die ausgewählte Videobibliothek konnte nicht gelesen werden. Es wurden keine Änderungen vorgenommen."
 
 msgctxt "#32015"
 msgid "Enter a number of days between 0 and 36500."
 msgstr "Eine Anzahl zwischen 0 und 36500 Tagen eingeben."
+
+msgctxt "#32016"
+msgid "Review before confirming. Matches: {}"
+msgstr "Vor der Bestätigung prüfen. Treffer: {}"
+
+msgctxt "#32017"
+msgid "Select a valid media scope in the add-on settings."
+msgstr "In den Add-on-Einstellungen einen gültigen Medientyp auswählen."
+
+msgctxt "#32018"
+msgid "Movies only is the default. Select episodes explicitly to include them."
+msgstr "Standardmäßig nur Filme. Serienfolgen müssen ausdrücklich ausgewählt werden."
+
+msgctxt "#32506"
+msgid "Media to check"
+msgstr "Zu prüfende Medien"
+
+msgctxt "#32507"
+msgid "Movies only"
+msgstr "Nur Filme"
+
+msgctxt "#32508"
+msgid "TV episodes only"
+msgstr "Nur Serienfolgen"
+
+msgctxt "#32509"
+msgid "Movies and TV episodes"
+msgstr "Filme und Serienfolgen"

@@ -11,11 +11,11 @@ msgid "Script is not activated."
 msgstr ""
 
 msgctxt "#32002"
-msgid "Dry run: {} movies match. No changes made."
+msgid "Dry run. Matches: {}. No changes made."
 msgstr ""
 
 msgctxt "#32003"
-msgid "No watched movies match the age filter."
+msgid "No watched items match the age filter."
 msgstr ""
 
 msgctxt "#32004"
@@ -27,7 +27,7 @@ msgid "Attention"
 msgstr ""
 
 msgctxt "#32006"
-msgid "Reset the watched status and last-played date for {} movies last played more than {} days ago? This changes your library. Cancel and use Dry run to preview the titles first."
+msgid "Items to reset: {}. Last played more than {} days ago. This changes your library. Continue?"
 msgstr ""
 
 #: Activate help text
@@ -42,7 +42,7 @@ msgstr ""
 
 #: Days help text
 msgctxt "#32009"
-msgid "Only watched movies last played more than this many days ago match."
+msgid "Only watched items last played more than this many days ago match."
 msgstr ""
 
 #: Preventdialog help text
@@ -71,9 +71,37 @@ msgid "Hide informational messages"
 msgstr ""
 
 msgctxt "#32012"
-msgid "Could not read the movie library. No changes were made."
+msgid "Could not read the selected video library. No changes were made."
 msgstr ""
 
 msgctxt "#32015"
 msgid "Enter a number of days between 0 and 36500."
+msgstr ""
+
+msgctxt "#32016"
+msgid "Review before confirming. Matches: {}"
+msgstr ""
+
+msgctxt "#32017"
+msgid "Select a valid media scope in the add-on settings."
+msgstr ""
+
+msgctxt "#32018"
+msgid "Movies only is the default. Select episodes explicitly to include them."
+msgstr ""
+
+msgctxt "#32506"
+msgid "Media to check"
+msgstr ""
+
+msgctxt "#32507"
+msgid "Movies only"
+msgstr ""
+
+msgctxt "#32508"
+msgid "TV episodes only"
+msgstr ""
+
+msgctxt "#32509"
+msgid "Movies and TV episodes"
 msgstr ""
