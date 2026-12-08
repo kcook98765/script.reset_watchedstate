@@ -15,6 +15,9 @@
         <license>GPL-2.0-only</license>
         <assets>
             <icon>resources/icon.png</icon>
+            <screenshot>resources/screenshots/settings-general.png</screenshot>
+            <screenshot>resources/screenshots/settings-automation.png</screenshot>
+            <screenshot>resources/screenshots/settings-history.png</screenshot>
         </assets>
     </extension>
 </addon>

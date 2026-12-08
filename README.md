@@ -61,6 +61,24 @@ The add-on ID is unchanged. Review existing settings when upgrading.
 Kodi Lab is for qualification and not required at runtime. Native testing on
 one platform is not proof of compatibility with all Kodi devices.
 
+## Settings in Kodi Omega
+
+These screenshots show an example TV-episode preview setup, not the defaults.
+**Dry run** is on in the example, so no watched state is changed. Automatic
+maintenance is off by default.
+
+### Options
+
+![Kodi Options tab with dry run enabled, TV episodes selected, and a 21-day cutoff](resources/screenshots/settings-general.png)
+
+### Automatic maintenance
+
+![Kodi Automatic maintenance tab showing startup, repeat interval, and playback deferral settings](resources/screenshots/settings-automation.png)
+
+### Maintenance history
+
+![Kodi Maintenance history tab showing the maintenance menu and history retention limits](resources/screenshots/settings-history.png)
+
 ## Development
 
 Run `python3 -B -m unittest discover -s tests -v` for offline tests. Do not
