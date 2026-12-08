@@ -107,33 +107,41 @@ msgid "Movies and TV episodes"
 msgstr "Filme und Serienfolgen"
 
 msgctxt "#32093"
+msgid "Automatic write authorization"
+msgstr "Berechtigung für automatische Änderungen"
+
+msgctxt "#32094"
+msgid "Open maintenance menu"
+msgstr "Wartungsmenü öffnen"
+
+msgctxt "#32101"
 msgid "Automatic maintenance status"
 msgstr "Status der automatischen Wartung"
 
-msgctxt "#32094"
+msgctxt "#32102"
 msgid "Waiting: enable the add-on in settings."
 msgstr "Wartet: Das Add-on muss in den Einstellungen aktiviert werden."
 
-msgctxt "#32095"
+msgctxt "#32103"
 msgid "Waiting: enable automatic maintenance in settings."
 msgstr "Wartet: Die automatische Wartung muss in den Einstellungen aktiviert werden."
 
-msgctxt "#32096"
+msgctxt "#32104"
 msgid "Waiting: choose a valid media scope and cutoff."
 msgstr "Wartet: Einen gültigen Medienbereich und Zeitraum auswählen."
 
-msgctxt "#32097"
+msgctxt "#32105"
 msgid "Waiting: authorize automatic resets for the current media scope and cutoff, or enable Dry run."
 msgstr "Wartet: Automatisches Zurücksetzen für den aktuellen Medienbereich und Zeitraum genehmigen oder den Testlauf aktivieren."
 
-msgctxt "#32098"
+msgctxt "#32106"
 msgid "Waiting for playback to finish."
 msgstr "Wartet, bis die Wiedergabe beendet ist."
 
-msgctxt "#32099"
+msgctxt "#32107"
 msgid "Eligible when due: Dry run. No watched states will change."
 msgstr "Bereit zum nächsten Termin: Testlauf. Der Gesehen-Status bleibt unverändert."
 
-msgctxt "#32100"
+msgctxt "#32108"
 msgid "Eligible when due: automatic resets are authorized for the current media scope and cutoff."
 msgstr "Bereit zum nächsten Termin: Automatisches Zurücksetzen ist für den aktuellen Medienbereich und Zeitraum genehmigt."
