@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Reset Watchedstate: an eye inside a reset arrow</title>
+  <rect x="12" y="12" width="488" height="488" rx="115" fill="#102239"/>
+  <rect x="25" y="25" width="462" height="462" rx="103" fill="none" stroke="#2a4564" stroke-width="3"/>
+  <path d="M394 218 A144 144 0 1 0 391 307" fill="none" stroke="#6ce8d3" stroke-width="34" stroke-linecap="round"/>
+  <path d="m325 183 70 41 25-77" fill="none" stroke="#6ce8d3" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M160 255 Q256 162 352 255 Q256 348 160 255Z" fill="#eff9ff"/>
+  <circle cx="256" cy="255" r="35" fill="#102239"/>
+  <circle cx="265" cy="244" r="9" fill="#6ce8d3"/>
+</svg>
