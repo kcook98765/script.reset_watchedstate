@@ -11,44 +11,44 @@ msgid "Script is not activated."
 msgstr "Script ist nicht aktiv."
 
 msgctxt "#32002"
-msgid "Script is in dry-run mode.\nMovies will be listed but watched-states or 'lastplayed' will not be resetted."
-msgstr "Script ist im 'Test'-Modus.\nFilme werden gelistet aber weder der 'Gesehen'-Status noch das Datum des letzten Abspielens werden zurückgesetzt."
+msgid "Dry run: {} movies match. No changes made."
+msgstr "Testlauf: {} passende Filme. Keine Änderungen."
 
 msgctxt "#32003"
-msgid "No movies have been resetted."
-msgstr "Es wurden keine Filme zurückgesetzt."
+msgid "No watched movies match the age filter."
+msgstr "Keine gesehenen Filme entsprechen dem Altersfilter."
 
 msgctxt "#32004"
-msgid "Movies which will be resettet:\n"
-msgstr "Filme, die zurückgesetzt werden:\n"
+msgid "Reset: {}. Failed: {}. Skipped because library data changed: {}."
+msgstr "Zurückgesetzt: {}. Fehlgeschlagen: {}. Wegen geänderter Bibliotheksdaten übersprungen: {}."
 
 msgctxt "#32005"
 msgid "Attention"
 msgstr "Achtung"
 
 msgctxt "#32006"
-msgid "Dry-run mode is inactive. Watched-states and/or lastplayed-values might be resetted if you continue. Please run in dry-run mode first if you are unsure.\nAre you sure you want to continue?"
-msgstr "'Test'-Modus is inaktiv. 'Gesehen'-Status oder das Datum des letzten Abspielens werden zurückgesetzt. Bitte zuerst im 'dry-run'-Modus starten, wenn du unsicher bist.\n Möchtest du weiter machen?"
+msgid "Reset the watched status and last-played date for {} movies last played more than {} days ago? This changes your library. Cancel and use Dry run to preview the titles first."
+msgstr "Gesehen-Status und Datum der letzten Wiedergabe für {} Filme zurücksetzen, die vor mehr als {} Tagen abgespielt wurden? Dies ändert die Bibliothek. Für eine Vorschau abbrechen und den Testlauf verwenden."
 
 #: Activate help text
 msgctxt "#32007"
-msgid "Activates or deactivates the execution of this script."
-msgstr "Aktiviert oder deaktiviert die Ausführung des Scripts."
+msgid "Enable or disable the add-on."
+msgstr "Add-on aktivieren oder deaktivieren."
 
 #: Activate help text
 msgctxt "#32008"
-msgid "In 'dry-run'-mode movies will only be listed. No watched-states or 'lastplayed'-values will be modifed or resetted."
-msgstr "Im 'Test'-Modus werden die Filme nur gelistet. Weder der 'Gesehen'-Staturs noch das Datum des letzten Abspielens werden modifiziert oder zurück gesetzt."
+msgid "List matching movies without changing the library."
+msgstr "Passende Filme anzeigen, ohne die Bibliothek zu ändern."
 
 #: Days help text
 msgctxt "#32009"
-msgid "Amount of days when movies will be resetted in relation to their lastplayed-date and the current date."
-msgstr "Anzahl der Tage wann die Filme zurück gesetzt werden im Bezug zu ihren 'lastplayed'-Datum und dem aktuellen Datum."
+msgid "Only watched movies last played more than this many days ago match."
+msgstr "Nur gesehene Filme berücksichtigen, die vor mehr als dieser Anzahl von Tagen abgespielt wurden."
 
 #: Preventdialog help text
 msgctxt "#32010"
-msgid "Activating this setting will prevent showing all warning dialogs except the listing of resetted movies and if the script is activated or not."
-msgstr "Wenn dieses Setting aktiviert ist, werden keine Warn-Dialoge mehr angezeigt. Liste der zurück gesetzten Filme oder auch ob das Script aktiv ist oder nicht ist davon ausgeschlossen."
+msgid "Hide informational messages. Reset confirmation and errors are always shown."
+msgstr "Infomeldungen ausblenden. Bestätigung und Fehler werden immer angezeigt."
 
 msgctxt "#32501"
 msgid "Options"
@@ -67,5 +67,13 @@ msgid "Dry run"
 msgstr "Test-Modus"
 
 msgctxt "#32505"
-msgid "Hide dialogs"
-msgstr "Verstecke Dialoge"
+msgid "Hide informational messages"
+msgstr "Infomeldungen ausblenden"
+
+msgctxt "#32012"
+msgid "Could not read the movie library. No changes were made."
+msgstr "Die Filmbibliothek konnte nicht gelesen werden. Es wurden keine Änderungen vorgenommen."
+
+msgctxt "#32015"
+msgid "Enter a number of days between 0 and 36500."
+msgstr "Eine Anzahl zwischen 0 und 36500 Tagen eingeben."
