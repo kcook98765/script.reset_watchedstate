@@ -145,3 +145,79 @@ msgstr "Bereit zum nächsten Termin: Testlauf. Der Gesehen-Status bleibt unverä
 msgctxt "#32108"
 msgid "Eligible when due: automatic resets are authorized for the current media scope and cutoff."
 msgstr "Bereit zum nächsten Termin: Automatisches Zurücksetzen ist für den aktuellen Medienbereich und Zeitraum genehmigt."
+
+msgctxt "#32110"
+msgid "Next automatic run: not scheduled while maintenance is off."
+msgstr "Nächster automatischer Lauf: nicht geplant, solange die Wartung ausgeschaltet ist."
+
+msgctxt "#32111"
+msgid "Next automatic run: waiting for a status update from the service. Check again after a service check."
+msgstr "Nächster automatischer Lauf: Status vom Dienst abwarten. Nach der nächsten Prüfung erneut nachsehen."
+
+msgctxt "#32112"
+msgid "Automatic maintenance is running."
+msgstr "Die automatische Wartung läuft."
+
+msgctxt "#32113"
+msgid "Next automatic run: due now. It will start on an eligible service check."
+msgstr "Nächster automatischer Lauf: jetzt fällig. Startet bei der nächsten zulässigen Prüfung."
+
+msgctxt "#32114"
+msgid "Next automatic run: due at {} (local time), if Kodi is open and ready."
+msgstr "Nächster automatischer Lauf: fällig um {} (Ortszeit), wenn Kodi geöffnet und bereit ist."
+
+msgctxt "#32115"
+msgid "Next automatic run: the scheduling state could not be read."
+msgstr "Nächster automatischer Lauf: Zeitplan konnte nicht gelesen werden."
+
+msgctxt "#32116"
+msgid "Last automatic run: {} (local time) | {} | {}"
+msgstr "Letzter automatischer Lauf: {} (Ortszeit) | {} | {}"
+
+msgctxt "#32117"
+msgid "Last automatic run: none in maintenance history."
+msgstr "Letzter automatischer Lauf: kein Eintrag im Wartungsverlauf."
+
+msgctxt "#32118"
+msgid "Last automatic run: history could not be read."
+msgstr "Letzter automatischer Lauf: Wartungsverlauf konnte nicht gelesen werden."
+
+msgctxt "#32121"
+msgid "Status unavailable"
+msgstr "Status nicht verfügbar"
+
+msgctxt "#32122"
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+msgctxt "#32123"
+msgid "Interrupted"
+msgstr "Unterbrochen"
+
+msgctxt "#32124"
+msgid "Failed"
+msgstr "Fehlgeschlagen"
+
+msgctxt "#32125"
+msgid "Partial"
+msgstr "Teilweise abgeschlossen"
+
+msgctxt "#32126"
+msgid "Cancelled"
+msgstr "Abgebrochen"
+
+msgctxt "#32127"
+msgid "Deferred"
+msgstr "Verschoben"
+
+msgctxt "#32128"
+msgid "Blocked"
+msgstr "Blockiert"
+
+msgctxt "#32129"
+msgid "Busy"
+msgstr "Beschäftigt"
+
+msgctxt "#32130"
+msgid "Started; no completion recorded"
+msgstr "Gestartet; kein Abschluss erfasst"

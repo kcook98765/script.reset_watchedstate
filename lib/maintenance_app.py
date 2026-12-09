@@ -14,6 +14,7 @@ import xbmcvfs
 
 from lib.maintenance_history import Journal
 from lib import maintenance_rpc as remote
+from lib.maintenance_status import describe_status
 
 ADDON = "script.reset_watchedstate"
 SCOPES = {0: ("movie",), 1: ("episode",), 2: ("movie", "episode")}
@@ -330,7 +331,9 @@ def main(args=None):
     if command == "settings":
         addon.openSettings()
     elif command == "automatic_status":
-        dialog.ok(lang(32101), lang(AUTOMATIC_STATUS[automatic_status(addon)]))
+        dialog.textviewer(lang(32101), describe_status(
+            xbmcvfs.translatePath(addon.getAddonInfo("profile")),
+            addon, AUTOMATIC_STATUS[automatic_status(addon)]))
     elif command == "authorize":
         approve_automatic(addon, dialog)
     else:

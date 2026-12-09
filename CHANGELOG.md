@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.0.10
+
+- Show the next automatic due time, the current reason for waiting, and the last automatic run and mode.
+- The status screen is read-only. Approval, the shared interval, and reset behavior are unchanged.
+
 ## 0.0.9
 
 - Fix the label for the read-only Automatic maintenance status dialog. Checking status does not authorize any resets.
