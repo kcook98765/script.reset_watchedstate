@@ -69,8 +69,21 @@ class AttemptState:
                 os.unlink(name)
 
 
+def schedule_timing(config, uptime, previous, now, startup_pending):
+    elapsed = None if previous is None else max(0, now - previous)
+    if startup_pending and (not config.startup or (
+        elapsed is not None and elapsed < RESTART_GUARD_SECONDS
+    )):
+        startup_pending = False
+    interval_remaining = config.interval_seconds - (uptime if elapsed is None else elapsed)
+    remaining = max(config.delay_seconds - uptime, 0 if startup_pending else interval_remaining)
+    trigger = ("startup" if startup_pending else "scheduled") if remaining <= 0 else None
+    return startup_pending, now + max(0, remaining), trigger
+
+
 def run_loop(monitor, settings, playing, attempt, state, notify, log,
-             wall_time=time.time, monotonic=time.monotonic, ready=lambda: True):
+             wall_time=time.time, monotonic=time.monotonic, ready=lambda: True,
+             observe=lambda *args: None):
     """Run due work serially and wait interruptibly between observations.
 
     An attempt is persisted before calling the engine so a crash cannot cause
@@ -78,6 +91,12 @@ def run_loop(monitor, settings, playing, attempt, state, notify, log,
     Blocked, busy, or deferred responses restore the previous state if conditions
     changed after the preflight.
     """
+    def report(*values):
+        try:
+            observe(*values)
+        except Exception:  # Status-only reporting cannot interfere with maintenance.
+            pass
+
     started = monotonic()
     startup_pending = True
     retry_baseline = None
@@ -92,26 +111,19 @@ def run_loop(monitor, settings, playing, attempt, state, notify, log,
                 now = wall_time()
                 uptime = monotonic() - started
                 previous = state.load()
-                elapsed = None if previous is None else max(0, now - previous)
                 if previous is not None and previous > now:
                     # A backward clock adjustment must not postpone runs forever.
                     state.save(now)
                     previous = now
-                if startup_pending and (not config.startup or (
-                    elapsed is not None and elapsed < RESTART_GUARD_SECONDS
-                )):
-                    startup_pending = False
-                trigger = None
-                if uptime >= config.delay_seconds:
-                    if startup_pending:
-                        trigger = "startup"
-                    elif (uptime if elapsed is None else elapsed) >= config.interval_seconds:
-                        trigger = "scheduled"
+                startup_pending, _, trigger = schedule_timing(
+                    config, uptime, previous, now, startup_pending)
+                report(started, startup_pending, False)
                 if trigger and not (config.defer_playback and playing()) and ready():
                     if monitor.abortRequested():
                         return
                     state.save(now)
                     startup_pending = False
+                    report(started, startup_pending, True)
                     try:
                         status = attempt(trigger, background=True)
                     except Exception:
@@ -125,6 +137,10 @@ def run_loop(monitor, settings, playing, attempt, state, notify, log,
                             retry_pending = False
                         elif config.notify and status == "completed":
                             notify()
+                    finally:
+                        report(started, startup_pending, False)
+            else:
+                report(started, startup_pending, False)
         except (OSError, ValueError, TypeError, KeyError):
             log("Automatic maintenance could not read or save its scheduling state")
         if monitor.waitForAbort(POLL_SECONDS):

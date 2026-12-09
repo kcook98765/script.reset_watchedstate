@@ -16,7 +16,8 @@ class EngineTests(unittest.TestCase):
         self.addCleanup(d.cleanup)
         self.base = Path(d.name)
         settings = dict(active=True, dryrun=True, mediascope=2, numberofdays=21,
-                        auto_enabled=True, auto_defer_playback=True,
+                        auto_enabled=True, auto_defer_playback=True, auto_startup=True,
+                        auto_delay=30, auto_interval_hours=24, auto_notify=False,
                         auto_write_policy="", history_days=90, history_mb=50,
                         preventdialog=True)
         self.settings = settings
@@ -101,7 +102,10 @@ class EngineTests(unittest.TestCase):
         self.dialog.select.return_value = 8
         self.addon.getLocalizedString = str
         self.mod.main(["menu"])
-        self.dialog.ok.assert_called_once_with("32101", "32105")
+        self.dialog.textviewer.assert_called_once_with("32101", "32105\n\n32111\n\n32117")
+        self.dialog.yesno.assert_not_called()
+        self.write.assert_not_called()
+        self.assertFalse(list(self.base.iterdir()))
         self.collect.assert_not_called()
 
     def test_automatic_playback_after_a_write_consumes_attempt(self):

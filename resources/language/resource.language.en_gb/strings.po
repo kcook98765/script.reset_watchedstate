@@ -281,3 +281,79 @@ msgstr ""
 msgctxt "#32108"
 msgid "Eligible when due: automatic resets are authorized for the current media scope and cutoff."
 msgstr ""
+
+msgctxt "#32110"
+msgid "Next automatic run: not scheduled while maintenance is off."
+msgstr ""
+
+msgctxt "#32111"
+msgid "Next automatic run: waiting for a status update from the service. Check again after a service check."
+msgstr ""
+
+msgctxt "#32112"
+msgid "Automatic maintenance is running."
+msgstr ""
+
+msgctxt "#32113"
+msgid "Next automatic run: due now. It will start on an eligible service check."
+msgstr ""
+
+msgctxt "#32114"
+msgid "Next automatic run: due at {} (local time), if Kodi is open and ready."
+msgstr ""
+
+msgctxt "#32115"
+msgid "Next automatic run: the scheduling state could not be read."
+msgstr ""
+
+msgctxt "#32116"
+msgid "Last automatic run: {} (local time) | {} | {}"
+msgstr ""
+
+msgctxt "#32117"
+msgid "Last automatic run: none in maintenance history."
+msgstr ""
+
+msgctxt "#32118"
+msgid "Last automatic run: history could not be read."
+msgstr ""
+
+msgctxt "#32121"
+msgid "Status unavailable"
+msgstr ""
+
+msgctxt "#32122"
+msgid "Completed"
+msgstr ""
+
+msgctxt "#32123"
+msgid "Interrupted"
+msgstr ""
+
+msgctxt "#32124"
+msgid "Failed"
+msgstr ""
+
+msgctxt "#32125"
+msgid "Partial"
+msgstr ""
+
+msgctxt "#32126"
+msgid "Cancelled"
+msgstr ""
+
+msgctxt "#32127"
+msgid "Deferred"
+msgstr ""
+
+msgctxt "#32128"
+msgid "Blocked"
+msgstr ""
+
+msgctxt "#32129"
+msgid "Busy"
+msgstr ""
+
+msgctxt "#32130"
+msgid "Started; no completion recorded"
+msgstr ""

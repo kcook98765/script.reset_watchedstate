@@ -74,11 +74,21 @@ give the last automatic attempt at least five minutes before restarting,
 then wait through the delay with playback stopped. **Run now** can verify
 the filter independently, but it doesn’t test automatic scheduling.
 
-In **0.0.9**, open **Configure → Maintenance history → Open maintenance
-menu → Automatic maintenance status**. This read-only dialog shows whether
-an automatic run is eligible when due, or why the service is waiting.
-Choosing it does not run maintenance or grant permission. Use **Authorize
+Open **Configure → Maintenance history → Open maintenance menu →
+Automatic maintenance status**. It reports whether a run is eligible or
+waiting for approval, playback, or another prerequisite. In **0.0.10** it
+also shows the estimated due time and the last automatic run, including
+whether it was a dry run. A due time is not a guarantee: Kodi must remain
+open, the service checks roughly every 15 seconds, and active playback can
+defer the run. If the service has not reported yet, reopen status after a poll.
+Opening status never runs maintenance or grants permission. Use **Authorize
 automatic resets** only when you want to allow real automatic writes.
+
+Dry and real runs share the same repeat interval. For example, a 7:00 PM
+dry run with a one-hour interval normally makes the next repeat due at
+8:00 PM or later, even if you authorize real resets at 7:05 PM. A startup
+delay of one second still waits for the scheduler's next check. If you are
+testing that case, keep playback stopped until you have a history result.
 
 Avoid installing **0.0.8**: a label bug makes the read-only status command easy
 to confuse with the separate authorization action.
@@ -138,7 +148,7 @@ resets have not been authorized for the selected scope and cutoff. The
 status dialog is read-only. Turn on **Dry run** and select **OK** in settings
 to preview without granting write permission.
 
-![Kodi 21.3 status dialog showing that automatic maintenance is waiting for authorization or Dry run](resources/screenshots/automatic-maintenance-status.png)
+![Kodi 21.3 status screen showing authorization, next due time, and the last automatic run](resources/screenshots/automatic-maintenance-status.png)
 
 ## Development
 
