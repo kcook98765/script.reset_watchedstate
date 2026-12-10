@@ -100,13 +100,99 @@ class EngineTests(unittest.TestCase):
     def test_menu_exposes_missing_approval_without_running(self):
         self.settings["dryrun"] = False
         self.dialog.select.return_value = 8
+        self.dialog.yesnocustom.return_value = 0
         self.addon.getLocalizedString = str
         self.mod.main(["menu"])
-        self.dialog.textviewer.assert_called_once_with("32101", "32105\n\n32111\n\n32117")
+        self.dialog.yesnocustom.assert_called_once_with("32101", "32142", "32143",
+                                                       nolabel="32137", yeslabel="32138")
         self.dialog.yesno.assert_not_called()
+        self.assertEqual(self.settings["auto_write_policy"], "")
         self.write.assert_not_called()
         self.assertFalse(list(self.base.iterdir()))
         self.collect.assert_not_called()
+
+    def test_status_action_requires_separate_confirmation(self):
+        self.settings["dryrun"] = False
+        self.dialog.yesnocustom.return_value = 1
+        self.dialog.yesno.return_value = False
+        self.mod.main(["automatic_status"])
+        self.assertEqual(self.dialog.yesno.call_count, 1)
+        self.assertEqual(self.settings["auto_write_policy"], "")
+        self.dialog.yesno.reset_mock()
+        self.dialog.yesno.return_value = True
+        self.mod.main(["automatic_status"])
+        self.assertEqual(self.dialog.yesno.call_count, 1)
+        self.assertTrue(self.mod.automatic_ready(self.addon))
+        self.assertFalse(list(self.base.iterdir()))
+        self.write.assert_not_called()
+
+    def test_status_action_rejects_changed_filter(self):
+        self.settings["dryrun"] = False
+        def choose(*_, **__):
+            self.settings["numberofdays"] = 145
+            return True
+        self.dialog.yesnocustom.side_effect = lambda *a, **kw: int(choose(*a, **kw))
+        self.mod.main(["automatic_status"])
+        self.dialog.yesnocustom.assert_called_once()
+        self.dialog.yesno.assert_not_called()
+        self.dialog.ok.assert_called_once()
+        self.assertEqual(self.settings["auto_write_policy"], "")
+        self.write.assert_not_called()
+
+    def test_status_details_remain_read_only(self):
+        self.settings["dryrun"] = False
+        self.dialog.yesnocustom.side_effect = [2, 0]
+        self.mod.main(["automatic_status"])
+        self.dialog.textviewer.assert_called_once()
+        self.dialog.yesno.assert_not_called()
+        self.assertFalse(self.mod.automatic_ready(self.addon))
+
+    def test_no_status_approval_button_for_preview_or_approved_mode(self):
+        self.mod.main(["automatic_status"])
+        self.permit()
+        self.mod.main(["automatic_status"])
+        self.dialog.yesno.assert_not_called()
+        self.assertEqual(self.dialog.textviewer.call_count, 2)
+        self.write.assert_not_called()
+
+    def test_automatic_approval_is_explicit_reusable_and_does_not_run(self):
+        self.settings.update(dryrun=False,mediascope=1,numberofdays=145)
+        self.addon.getLocalizedString = lambda n: {32134:"Saved {} {}",32508:"Episodes"}.get(n, str(n))
+        self.mod.main(["authorize"])
+        self.dialog.yesno.assert_called_once()
+        self.dialog.ok.assert_called_once_with("Fixture", "Saved Episodes 145")
+        self.assertTrue(self.mod.automatic_ready(self.addon))
+        self.assertTrue(self.mod.automatic_ready(self.addon))
+        self.settings["numberofdays"]=120
+        self.assertFalse(self.mod.automatic_ready(self.addon))
+        self.write.assert_not_called()
+        self.assertFalse(list(self.base.iterdir()))
+
+    def test_approval_cancel_and_change_during_confirmation_fail_closed(self):
+        self.settings["dryrun"]=False
+        self.dialog.yesno.return_value=False
+        self.mod.main(["authorize"])
+        self.assertFalse(self.mod.automatic_ready(self.addon))
+        self.dialog.ok.assert_not_called()
+        def change(*_):
+            self.settings["numberofdays"]=23
+            return True
+        self.dialog.yesno.side_effect=change
+        self.mod.main(["authorize"])
+        self.dialog.ok.assert_called_once()
+        self.assertFalse(self.mod.automatic_ready(self.addon))
+        self.write.assert_not_called()
+
+    def test_history_distinguishes_applied_age_from_reset_count(self):
+        self.addon.getLocalizedString = lambda key: {
+            32078:"{} {} {} {}",32081:"{} cutoff {} matched {} reset {} skipped {} failed {} unverified {}",
+            32139:"History does not undo",32508:"TV episodes only"}.get(key,str(key))
+        j=self.journal()
+        j.finish(j.start("scheduled",False,["episode"],60),"completed")
+        self.mod.show_history(j,self.dialog,self.addon.getLocalizedString,last_only=True)
+        content=self.dialog.textviewer.call_args.args[1]
+        self.assertIn("TV episodes only cutoff 60 matched 0 reset 0",content)
+        self.assertIn("History does not undo",content)
 
     def test_automatic_playback_after_a_write_consumes_attempt(self):
         self.permit()

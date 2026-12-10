@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.0.11
+
+- Show the saved media type and day cutoff in automatic status, and distinguish
+  a due schedule from a run blocked by authorization or playback.
+- When real automatic resets are not authorized, offer **Authorize…** on the
+  status screen and show a separate confirmation of the saved filter. Confirm
+  when approval was saved without starting a run or changing the schedule.
+- Clarify that confirming a manual reset does not grant automatic permission,
+  and that resets mark entries unwatched rather than deleting media.
+- Label the saved age cutoff separately from the repeat interval and the
+  number marked unwatched. Make clear that history is not an undo feature.
+
 ## 0.0.10
 
 - Show the next automatic due time, the current reason for waiting, and the last automatic run and mode.

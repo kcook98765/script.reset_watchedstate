@@ -11,6 +11,8 @@ import time
 import xbmcgui
 from lib.maintenance_scheduler import AttemptState, read_schedule, schedule_timing
 
+ELIGIBLE = (32107, 32108)
+
 STATUSES = {"completed": 32122, "interrupted": 32123, "failed": 32124,
             "partial": 32125, "cancelled": 32126, "deferred": 32127,
             "blocked": 32128, "busy": 32129, "running": 32130}
@@ -70,9 +72,13 @@ def format_time(moment):
 def describe_status(base, addon, eligibility_label, *, now=time.time, clock=time.monotonic):
     lang = addon.getLocalizedString
     lines = [lang(eligibility_label)]
+    scope = addon.getSettingInt("mediascope")
+    days = addon.getSettingInt("numberofdays")
+    if scope in (0, 1, 2) and 0 <= days <= 36500:
+        lines.append(lang(32133).format(lang(32507 + scope), days))
     config = read_schedule(addon)
     status = Observer(base, clock).read() if base else None
-    if not config.enabled:
+    if not config.enabled or not addon.getSettingBool("active"):
         timing = lang(32110)
     elif not base or status is None:
         timing = lang(32111)
@@ -85,8 +91,11 @@ def describe_status(base, addon, eligibility_label, *, now=time.time, clock=time
                 previous = AttemptState(Path(base) / "maintenance-schedule.json").load()
                 instant = now()
                 _, due, trigger = schedule_timing(config, uptime, previous, instant, pending)
-                timing = lang(32113) if trigger else lang(32114).format(
-                    format_time(datetime.fromtimestamp(due, timezone.utc)))
+                if trigger:
+                    timing = lang(32113 if eligibility_label in ELIGIBLE else 32131)
+                else:
+                    timing = lang(32114 if eligibility_label in ELIGIBLE else 32132).format(
+                        format_time(datetime.fromtimestamp(due, timezone.utc)))
             except (OSError, ValueError, TypeError, KeyError, OverflowError):
                 timing = lang(32115)
     lines.append(timing)

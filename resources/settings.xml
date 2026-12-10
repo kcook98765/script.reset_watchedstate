@@ -116,13 +116,13 @@
 					<data>RunScript(script.reset_watchedstate,menu)</data>
 					<control type="button" format="action"><close>true</close></control>
 				</setting>
-				<setting id="history_days" label="32048" type="integer">
+				<setting help="32140" id="history_days" label="32048" type="integer">
 					<level>0</level>
 					<default>90</default>
 					<constraints><minimum>0</minimum><maximum>36500</maximum></constraints>
 					<control type="edit" format="integer"><heading>32048</heading></control>
 				</setting>
-				<setting id="history_mb" label="32049" type="integer">
+				<setting help="32141" id="history_mb" label="32049" type="integer">
 					<level>0</level>
 					<default>50</default>
 					<constraints><minimum>0</minimum><maximum>1024</maximum></constraints>

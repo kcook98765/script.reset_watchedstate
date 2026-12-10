@@ -27,7 +27,7 @@ msgid "Attention"
 msgstr ""
 
 msgctxt "#32006"
-msgid "Items to reset: {}. Last played more than {} days ago. This changes your library. Continue?"
+msgid "Mark {} matching items as unwatched? They were last played more than {} days ago. No videos or library entries will be deleted."
 msgstr ""
 
 #: Activate help text
@@ -42,7 +42,7 @@ msgstr ""
 
 #: Days help text
 msgctxt "#32009"
-msgid "Only watched items last played more than this many days ago match."
+msgid "Only watched items last played more than this many days ago match. Select OK in the main settings window to save the cutoff. The repeat interval is separate."
 msgstr ""
 
 #: Preventdialog help text
@@ -55,7 +55,7 @@ msgid "Options"
 msgstr ""
 
 msgctxt "#32502"
-msgid "Number of days passed"
+msgid "Watched age cutoff (days)"
 msgstr ""
 
 msgctxt "#32503"
@@ -171,7 +171,7 @@ msgid "Enable automatic maintenance and the add-on, choose valid settings, and t
 msgstr ""
 
 msgctxt "#32075"
-msgid "Allow unattended resets for {}, older than {} days? Future matching watched items can be cleared without asking again. Dry run still blocks all writes."
+msgid "Allow automatic resets for these saved settings: {}, last played more than {} days ago? This marks matching items unwatched without a prompt on each run. Changing the media type or number of days requires approval again. No videos or library entries will be deleted."
 msgstr ""
 
 msgctxt "#32076"
@@ -195,7 +195,7 @@ msgid "Actual mode"
 msgstr ""
 
 msgctxt "#32081"
-msgid "Scope: {} | Age: {} days | Candidates: {} | Reset: {} | Skipped: {} | Failed: {} | Unverified: {}"
+msgid "Media type: {} | Applied cutoff: last played more than {} days ago\n\nMatched: {} | Marked unwatched: {} | Skipped: {} | Failed: {} | Unverified: {}"
 msgstr ""
 
 msgctxt "#32082"
@@ -267,7 +267,7 @@ msgid "Waiting: choose a valid media scope and cutoff."
 msgstr ""
 
 msgctxt "#32105"
-msgid "Waiting: authorize automatic resets for the current media scope and cutoff, or enable Dry run."
+msgid "Automatic changes are not approved. Choose Authorize… to review what will be allowed. Manual confirmation or restarting Kodi does not grant approval."
 msgstr ""
 
 msgctxt "#32106"
@@ -279,7 +279,7 @@ msgid "Eligible when due: Dry run. No watched states will change."
 msgstr ""
 
 msgctxt "#32108"
-msgid "Eligible when due: automatic resets are authorized for the current media scope and cutoff."
+msgid "Automatic changes are approved for the saved settings below. You do not need to approve each run. Changing the media type or number of days requires approval again."
 msgstr ""
 
 msgctxt "#32110"
@@ -356,4 +356,56 @@ msgstr ""
 
 msgctxt "#32130"
 msgid "Started; no completion recorded"
+msgstr ""
+
+msgctxt "#32131"
+msgid "Schedule: already due, but cannot run until the condition above is resolved."
+msgstr ""
+
+msgctxt "#32132"
+msgid "Schedule: next eligible time is {} (local time). The condition above still needs to be resolved."
+msgstr ""
+
+msgctxt "#32133"
+msgid "Saved filter: {} | last played more than {} days ago."
+msgstr ""
+
+msgctxt "#32134"
+msgid "Approval saved: {}, last played more than {} days ago. This does not start a reset or restart the timer. Check Automatic maintenance status to see when it can run."
+msgstr ""
+
+msgctxt "#32135"
+msgid "Approval could not be verified. Check Automatic maintenance status before relying on automatic resets."
+msgstr ""
+
+msgctxt "#32136"
+msgid "Settings changed during approval. No approval was saved. Save the settings and try again."
+msgstr ""
+
+msgctxt "#32137"
+msgid "Close"
+msgstr ""
+
+msgctxt "#32138"
+msgid "Authorize…"
+msgstr ""
+
+msgctxt "#32139"
+msgid "History is a record of what was checked or changed. It cannot undo a reset."
+msgstr ""
+
+msgctxt "#32140"
+msgid "How long completed history is kept for review. This does not change the cutoff for resetting watched status."
+msgstr ""
+
+msgctxt "#32141"
+msgid "Size limit for the local history when pruning completed runs. It does not limit or affect your media library."
+msgstr ""
+
+msgctxt "#32142"
+msgid "Not authorized. {} last played more than {} days ago. Choose Authorize… to review, or Details for timing."
+msgstr ""
+
+msgctxt "#32143"
+msgid "Details"
 msgstr ""

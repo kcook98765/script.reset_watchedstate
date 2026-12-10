@@ -275,10 +275,13 @@ def _execute(addon, dialog, base, trigger, automatic, background, selection, sco
     return finish
 
 
-def approve_automatic(addon, dialog):
+def approve_automatic(addon, dialog, *, expected_selection=None):
     lang = addon.getLocalizedString
     title = addon.getAddonInfo("name")
     selection = policy(addon)
+    if expected_selection is not None and selection != expected_selection:
+        dialog.ok(title, lang(32136))
+        return
     if (not addon.getSettingBool("auto_enabled") or not addon.getSettingBool("active")
             or addon.getSettingBool("dryrun") or selection[0] not in SCOPES or not 0 <= selection[1] <= 36500):
         dialog.ok(title, lang(32074))
@@ -286,7 +289,14 @@ def approve_automatic(addon, dialog):
     if dialog.yesno(title, lang(32075).format(lang(32507 + selection[0]), selection[1])):
         if (selection == policy(addon) and addon.getSettingBool("active")
                 and addon.getSettingBool("auto_enabled") and not addon.getSettingBool("dryrun")):
-            addon.setSettingString("auto_write_policy", fingerprint(selection))
+            value = fingerprint(selection)
+            addon.setSettingString("auto_write_policy", value)
+            if addon.getSettingString("auto_write_policy") == value:
+                dialog.ok(title, lang(32134).format(lang(32507 + selection[0]), selection[1]))
+            else:
+                dialog.ok(title, lang(32135))
+        else:
+            dialog.ok(title, lang(32136))
 
 
 def show_history(journal, dialog, lang, last_only=False):
@@ -303,14 +313,17 @@ def show_history(journal, dialog, lang, last_only=False):
     items = journal.list_items(row["run_id"])
     counts = {status: sum(i["status"] == status for i in items)
               for status in ("success", "skipped", "failed", "uncertain", "candidate", "pending")}
-    summary = lang(32081).format("/".join(row["scope"]), row["days"], len(items),
+    scope = tuple(row["scope"])
+    scope_label = next((lang(32507 + number) for number, kinds in SCOPES.items()
+                        if kinds == scope), "/".join(scope))
+    summary = lang(32081).format(scope_label, row["days"], len(items),
                                 counts["success"], counts["skipped"], counts["failed"], counts["uncertain"])
     lines = [lang(32082).format(i.get("label", i["id"]), i["status"],
                                i.get("playcount", ""), i.get("lastplayed") or "—") +
              (("\n" + lang(32092).format(i["observed"].get("playcount", "—"),
                                                i["observed"].get("lastplayed") or "—"))
               if i.get("observed") else "") for i in items]
-    dialog.textviewer(labels[index], summary + "\n\n" + "\n".join(lines))
+    dialog.textviewer(labels[index], summary + "\n\n" + lang(32139) + "\n\n" + "\n".join(lines))
 
 
 def main(args=None):
@@ -331,9 +344,26 @@ def main(args=None):
     if command == "settings":
         addon.openSettings()
     elif command == "automatic_status":
-        dialog.textviewer(lang(32101), describe_status(
+        status = automatic_status(addon)
+        selection = policy(addon)
+        message = describe_status(
             xbmcvfs.translatePath(addon.getAddonInfo("profile")),
-            addon, AUTOMATIC_STATUS[automatic_status(addon)]))
+            addon, AUTOMATIC_STATUS[status])
+        if status == "needs_approval":
+            # Keep the prompt short for TV skins. Details retains the complete
+            # status text. Merely opening either dialog cannot grant permission.
+            short = lang(32142).format(lang(32507 + selection[0]), selection[1])
+            while True:
+                choice = dialog.yesnocustom(lang(32101), short, lang(32143),
+                                            nolabel=lang(32137), yeslabel=lang(32138))
+                if choice == 2:
+                    dialog.textviewer(lang(32101), message)
+                    continue
+                if choice == 1:
+                    approve_automatic(addon, dialog, expected_selection=selection)
+                break
+        else:
+            dialog.textviewer(lang(32101), message)
     elif command == "authorize":
         approve_automatic(addon, dialog)
     else:

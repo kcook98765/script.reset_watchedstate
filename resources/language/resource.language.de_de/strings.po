@@ -27,8 +27,8 @@ msgid "Attention"
 msgstr "Achtung"
 
 msgctxt "#32006"
-msgid "Items to reset: {}. Last played more than {} days ago. This changes your library. Continue?"
-msgstr "Gesehen-Status und Datum der letzten Wiedergabe für {} Einträge zurücksetzen, die vor mehr als {} Tagen abgespielt wurden? Dies ändert die Bibliothek."
+msgid "Mark {} matching items as unwatched? They were last played more than {} days ago. No videos or library entries will be deleted."
+msgstr "Sollen {} passende Einträge als ungesehen markiert werden? Sie wurden zuletzt vor mehr als {} Tagen abgespielt. Keine Videos oder Bibliothekseinträge werden gelöscht."
 
 #: Activate help text
 msgctxt "#32007"
@@ -42,8 +42,8 @@ msgstr "Passende Filme anzeigen, ohne die Bibliothek zu ändern."
 
 #: Days help text
 msgctxt "#32009"
-msgid "Only watched items last played more than this many days ago match."
-msgstr "Nur gesehene Einträge berücksichtigen, die vor mehr als dieser Anzahl von Tagen abgespielt wurden."
+msgid "Only watched items last played more than this many days ago match. Select OK in the main settings window to save the cutoff. The repeat interval is separate."
+msgstr "Nur gesehene Einträge berücksichtigen, die vor mehr als dieser Anzahl von Tagen abgespielt wurden. Wählen Sie im Hauptfenster der Einstellungen OK, um die Änderung zu speichern. Das Wiederholungsintervall ist davon unabhängig."
 
 #: Preventdialog help text
 msgctxt "#32010"
@@ -55,8 +55,8 @@ msgid "Options"
 msgstr "Optionen"
 
 msgctxt "#32502"
-msgid "Number of days passed"
-msgstr "Anzahl der Tage"
+msgid "Watched age cutoff (days)"
+msgstr "Altersgrenze für Gesehen-Status (Tage)"
 
 msgctxt "#32503"
 msgid "Activate"
@@ -131,8 +131,8 @@ msgid "Waiting: choose a valid media scope and cutoff."
 msgstr "Wartet: Einen gültigen Medienbereich und Zeitraum auswählen."
 
 msgctxt "#32105"
-msgid "Waiting: authorize automatic resets for the current media scope and cutoff, or enable Dry run."
-msgstr "Wartet: Automatisches Zurücksetzen für den aktuellen Medienbereich und Zeitraum genehmigen oder den Testlauf aktivieren."
+msgid "Automatic changes are not approved. Choose Authorize… to review what will be allowed. Manual confirmation or restarting Kodi does not grant approval."
+msgstr "Automatische Änderungen sind nicht freigegeben. Wählen Sie Autorisieren…, um die Freigabe zu prüfen. Eine manuelle Bestätigung oder ein Kodi-Neustart erteilt keine Freigabe."
 
 msgctxt "#32106"
 msgid "Waiting for playback to finish."
@@ -143,8 +143,8 @@ msgid "Eligible when due: Dry run. No watched states will change."
 msgstr "Bereit zum nächsten Termin: Testlauf. Der Gesehen-Status bleibt unverändert."
 
 msgctxt "#32108"
-msgid "Eligible when due: automatic resets are authorized for the current media scope and cutoff."
-msgstr "Bereit zum nächsten Termin: Automatisches Zurücksetzen ist für den aktuellen Medienbereich und Zeitraum genehmigt."
+msgid "Automatic changes are approved for the saved settings below. You do not need to approve each run. Changing the media type or number of days requires approval again."
+msgstr "Automatische Änderungen sind für die unten angezeigten Einstellungen freigegeben. Eine Freigabe pro Lauf ist nicht nötig. Bei Änderung des Medientyps oder der Tageszahl ist eine neue Freigabe nötig."
 
 msgctxt "#32110"
 msgid "Next automatic run: not scheduled while maintenance is off."
@@ -221,3 +221,63 @@ msgstr "Beschäftigt"
 msgctxt "#32130"
 msgid "Started; no completion recorded"
 msgstr "Gestartet; kein Abschluss erfasst"
+
+msgctxt "#32075"
+msgid "Allow automatic resets for these saved settings: {}, last played more than {} days ago? This marks matching items unwatched without a prompt on each run. Changing the media type or number of days requires approval again. No videos or library entries will be deleted."
+msgstr "Automatische Rücksetzungen für diese gespeicherten Einstellungen erlauben: {}, zuletzt vor mehr als {} Tagen abgespielt? Passende Einträge werden ohne Nachfrage bei jedem Lauf als ungesehen markiert. Bei Änderung des Medientyps oder der Tageszahl ist eine neue Freigabe nötig. Keine Videos oder Bibliothekseinträge werden gelöscht."
+
+msgctxt "#32131"
+msgid "Schedule: already due, but cannot run until the condition above is resolved."
+msgstr "Zeitplan: bereits fällig. Der Lauf wartet, bis die oben genannte Bedingung erfüllt ist."
+
+msgctxt "#32132"
+msgid "Schedule: next eligible time is {} (local time). The condition above still needs to be resolved."
+msgstr "Zeitplan: frühestens um {} (Ortszeit). Die oben genannte Bedingung muss noch erfüllt werden."
+
+msgctxt "#32133"
+msgid "Saved filter: {} | last played more than {} days ago."
+msgstr "Gespeicherter Filter: {} | zuletzt vor mehr als {} Tagen abgespielt."
+
+msgctxt "#32134"
+msgid "Approval saved: {}, last played more than {} days ago. This does not start a reset or restart the timer. Check Automatic maintenance status to see when it can run."
+msgstr "Freigabe gespeichert: {}, zuletzt vor mehr als {} Tagen abgespielt. Dadurch startet weder ein Lauf noch der Zeitplan neu. Unter Status der automatischen Wartung sehen Sie, wann der Lauf möglich ist."
+
+msgctxt "#32135"
+msgid "Approval could not be verified. Check Automatic maintenance status before relying on automatic resets."
+msgstr "Die Freigabe konnte nicht überprüft werden. Prüfen Sie den Status der automatischen Wartung, bevor Sie sich auf automatische Rücksetzungen verlassen."
+
+msgctxt "#32136"
+msgid "Settings changed during approval. No approval was saved. Save the settings and try again."
+msgstr "Die Einstellungen wurden während der Freigabe geändert. Es wurde keine Freigabe gespeichert. Speichern Sie die Einstellungen und versuchen Sie es erneut."
+
+msgctxt "#32137"
+msgid "Close"
+msgstr "Schließen"
+
+msgctxt "#32138"
+msgid "Authorize…"
+msgstr "Autorisieren…"
+
+msgctxt "#32081"
+msgid "Media type: {} | Applied cutoff: last played more than {} days ago\n\nMatched: {} | Marked unwatched: {} | Skipped: {} | Failed: {} | Unverified: {}"
+msgstr "Medientyp: {} | Verwendete Altersgrenze: zuletzt vor mehr als {} Tagen abgespielt\n\nTreffer: {} | Als ungesehen markiert: {} | Übersprungen: {} | Fehlgeschlagen: {} | Ungeprüft: {}"
+
+msgctxt "#32139"
+msgid "History is a record of what was checked or changed. It cannot undo a reset."
+msgstr "Der Verlauf zeigt, was geprüft oder geändert wurde. Eine Rücksetzung kann damit nicht rückgängig gemacht werden."
+
+msgctxt "#32140"
+msgid "How long completed history is kept for review. This does not change the cutoff for resetting watched status."
+msgstr "Wie lange abgeschlossene Läufe im Verlauf gespeichert werden. Dies ändert die Altersgrenze für Rücksetzungen nicht."
+
+msgctxt "#32141"
+msgid "Size limit for the local history when pruning completed runs. It does not limit or affect your media library."
+msgstr "Größenlimit für den lokalen Verlauf beim Löschen abgeschlossener Läufe. Die Medienbibliothek ist davon nicht betroffen."
+
+msgctxt "#32142"
+msgid "Not authorized. {} last played more than {} days ago. Choose Authorize… to review, or Details for timing."
+msgstr "Nicht freigegeben. {}, zuletzt vor mehr als {} Tagen abgespielt. Wählen Sie Autorisieren… für die Freigabe oder Details für den Zeitplan."
+
+msgctxt "#32143"
+msgid "Details"
+msgstr "Details"
