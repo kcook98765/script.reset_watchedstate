@@ -100,11 +100,12 @@ class EngineTests(unittest.TestCase):
     def test_menu_exposes_missing_approval_without_running(self):
         self.settings["dryrun"] = False
         self.dialog.select.return_value = 8
-        self.dialog.yesno.return_value = False
+        self.dialog.yesnocustom.return_value = 0
         self.addon.getLocalizedString = str
         self.mod.main(["menu"])
-        self.dialog.yesno.assert_called_once_with("32101", "32105\n\n32133\n\n32111\n\n32117",
-                                                 nolabel="32137", yeslabel="32138")
+        self.dialog.yesnocustom.assert_called_once_with("32101", "32142", "32143",
+                                                       nolabel="32137", yeslabel="32138")
+        self.dialog.yesno.assert_not_called()
         self.assertEqual(self.settings["auto_write_policy"], "")
         self.write.assert_not_called()
         self.assertFalse(list(self.base.iterdir()))
@@ -112,14 +113,15 @@ class EngineTests(unittest.TestCase):
 
     def test_status_action_requires_separate_confirmation(self):
         self.settings["dryrun"] = False
-        self.dialog.yesno.side_effect = [True, False]
+        self.dialog.yesnocustom.return_value = 1
+        self.dialog.yesno.return_value = False
         self.mod.main(["automatic_status"])
-        self.assertEqual(self.dialog.yesno.call_count, 2)
+        self.assertEqual(self.dialog.yesno.call_count, 1)
         self.assertEqual(self.settings["auto_write_policy"], "")
-        self.dialog.yesno.reset_mock(side_effect=True)
-        self.dialog.yesno.side_effect = [True, True]
+        self.dialog.yesno.reset_mock()
+        self.dialog.yesno.return_value = True
         self.mod.main(["automatic_status"])
-        self.assertEqual(self.dialog.yesno.call_count, 2)
+        self.assertEqual(self.dialog.yesno.call_count, 1)
         self.assertTrue(self.mod.automatic_ready(self.addon))
         self.assertFalse(list(self.base.iterdir()))
         self.write.assert_not_called()
@@ -129,12 +131,21 @@ class EngineTests(unittest.TestCase):
         def choose(*_, **__):
             self.settings["numberofdays"] = 145
             return True
-        self.dialog.yesno.side_effect = choose
+        self.dialog.yesnocustom.side_effect = lambda *a, **kw: int(choose(*a, **kw))
         self.mod.main(["automatic_status"])
-        self.dialog.yesno.assert_called_once()
+        self.dialog.yesnocustom.assert_called_once()
+        self.dialog.yesno.assert_not_called()
         self.dialog.ok.assert_called_once()
         self.assertEqual(self.settings["auto_write_policy"], "")
         self.write.assert_not_called()
+
+    def test_status_details_remain_read_only(self):
+        self.settings["dryrun"] = False
+        self.dialog.yesnocustom.side_effect = [2, 0]
+        self.mod.main(["automatic_status"])
+        self.dialog.textviewer.assert_called_once()
+        self.dialog.yesno.assert_not_called()
+        self.assertFalse(self.mod.automatic_ready(self.addon))
 
     def test_no_status_approval_button_for_preview_or_approved_mode(self):
         self.mod.main(["automatic_status"])

@@ -401,3 +401,11 @@ msgstr ""
 msgctxt "#32141"
 msgid "Size limit for the local history when pruning completed runs. It does not limit or affect your media library."
 msgstr ""
+
+msgctxt "#32142"
+msgid "Not authorized. {} last played more than {} days ago. Choose Authorize… to review, or Details for timing."
+msgstr ""
+
+msgctxt "#32143"
+msgid "Details"
+msgstr ""

@@ -117,7 +117,8 @@ defer the run. If the service has not reported yet, reopen status after a poll.
 Opening status never runs maintenance or grants permission. If approval is
 missing, choose **Authorize…** right there to review the saved filter, then
 select **Yes** in the separate confirmation. **Close**, **Back**, or **No**
-leaves approval unchanged. The **Authorize automatic resets** menu item is
+leaves approval unchanged. **Details** shows the schedule and last run. The
+**Authorize automatic resets** menu item is
 also available.
 
 Dry and real runs share the same repeat interval. For example, a 7:00 PM

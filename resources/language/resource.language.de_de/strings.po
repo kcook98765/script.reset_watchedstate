@@ -273,3 +273,11 @@ msgstr "Wie lange abgeschlossene Läufe im Verlauf gespeichert werden. Dies änd
 msgctxt "#32141"
 msgid "Size limit for the local history when pruning completed runs. It does not limit or affect your media library."
 msgstr "Größenlimit für den lokalen Verlauf beim Löschen abgeschlossener Läufe. Die Medienbibliothek ist davon nicht betroffen."
+
+msgctxt "#32142"
+msgid "Not authorized. {} last played more than {} days ago. Choose Authorize… to review, or Details for timing."
+msgstr "Nicht freigegeben. {}, zuletzt vor mehr als {} Tagen abgespielt. Wählen Sie Autorisieren… für die Freigabe oder Details für den Zeitplan."
+
+msgctxt "#32143"
+msgid "Details"
+msgstr "Details"

@@ -350,9 +350,18 @@ def main(args=None):
             xbmcvfs.translatePath(addon.getAddonInfo("profile")),
             addon, AUTOMATIC_STATUS[status])
         if status == "needs_approval":
-            # This button only opens the separate confirmation; do not save here.
-            if dialog.yesno(lang(32101), message, nolabel=lang(32137), yeslabel=lang(32138)):
-                approve_automatic(addon, dialog, expected_selection=selection)
+            # Keep the prompt short for TV skins. Details retains the complete
+            # status text. Merely opening either dialog cannot grant permission.
+            short = lang(32142).format(lang(32507 + selection[0]), selection[1])
+            while True:
+                choice = dialog.yesnocustom(lang(32101), short, lang(32143),
+                                            nolabel=lang(32137), yeslabel=lang(32138))
+                if choice == 2:
+                    dialog.textviewer(lang(32101), message)
+                    continue
+                if choice == 1:
+                    approve_automatic(addon, dialog, expected_selection=selection)
+                break
         else:
             dialog.textviewer(lang(32101), message)
     elif command == "authorize":
