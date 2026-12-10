@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.0.11
 
 - Show the saved media type and day cutoff in automatic status, and distinguish
   a due schedule from a run blocked by authorization or playback.
