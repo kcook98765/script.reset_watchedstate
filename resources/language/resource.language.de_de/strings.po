@@ -131,8 +131,8 @@ msgid "Waiting: choose a valid media scope and cutoff."
 msgstr "Wartet: Einen gültigen Medienbereich und Zeitraum auswählen."
 
 msgctxt "#32105"
-msgid "Automatic changes are not approved. To allow them, close this screen and choose Authorize automatic resets in the maintenance menu, then select Yes. A manual reset or a Kodi restart does not grant approval."
-msgstr "Automatische Änderungen sind nicht freigegeben. Schließen Sie diese Ansicht, wählen Sie im Wartungsmenü Automatische Rücksetzungen autorisieren und bestätigen Sie mit Ja. Ein manueller Lauf oder Kodi-Neustart erteilt keine Freigabe."
+msgid "Automatic changes are not approved. Choose Authorize… to review what will be allowed. Manual confirmation or restarting Kodi does not grant approval."
+msgstr "Automatische Änderungen sind nicht freigegeben. Wählen Sie Autorisieren…, um die Freigabe zu prüfen. Eine manuelle Bestätigung oder ein Kodi-Neustart erteilt keine Freigabe."
 
 msgctxt "#32106"
 msgid "Waiting for playback to finish."
@@ -249,3 +249,11 @@ msgstr "Die Freigabe konnte nicht überprüft werden. Prüfen Sie den Status der
 msgctxt "#32136"
 msgid "Settings changed during approval. No approval was saved. Save the settings and try again."
 msgstr "Die Einstellungen wurden während der Freigabe geändert. Es wurde keine Freigabe gespeichert. Speichern Sie die Einstellungen und versuchen Sie es erneut."
+
+msgctxt "#32137"
+msgid "Close"
+msgstr "Schließen"
+
+msgctxt "#32138"
+msgid "Authorize…"
+msgstr "Autorisieren…"

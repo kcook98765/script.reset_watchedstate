@@ -102,8 +102,11 @@ also shows the estimated due time and the last automatic run, including
 whether it was a dry run. A due time is not a guarantee: Kodi must remain
 open, the service checks roughly every 15 seconds, and active playback can
 defer the run. If the service has not reported yet, reopen status after a poll.
-Opening status never runs maintenance or grants permission. Use **Authorize
-automatic resets** only when you want to allow real automatic writes.
+Opening status never runs maintenance or grants permission. If approval is
+missing, choose **Authorize…** right there to review the saved filter, then
+select **Yes** in the separate confirmation. **Close**, **Back**, or **No**
+leaves approval unchanged. The **Authorize automatic resets** menu item is
+also available.
 
 Dry and real runs share the same repeat interval. For example, a 7:00 PM
 dry run with a one-hour interval normally makes the next repeat due at

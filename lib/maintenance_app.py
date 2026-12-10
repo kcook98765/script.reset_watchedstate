@@ -275,10 +275,13 @@ def _execute(addon, dialog, base, trigger, automatic, background, selection, sco
     return finish
 
 
-def approve_automatic(addon, dialog):
+def approve_automatic(addon, dialog, *, expected_selection=None):
     lang = addon.getLocalizedString
     title = addon.getAddonInfo("name")
     selection = policy(addon)
+    if expected_selection is not None and selection != expected_selection:
+        dialog.ok(title, lang(32136))
+        return
     if (not addon.getSettingBool("auto_enabled") or not addon.getSettingBool("active")
             or addon.getSettingBool("dryrun") or selection[0] not in SCOPES or not 0 <= selection[1] <= 36500):
         dialog.ok(title, lang(32074))
@@ -338,9 +341,17 @@ def main(args=None):
     if command == "settings":
         addon.openSettings()
     elif command == "automatic_status":
-        dialog.textviewer(lang(32101), describe_status(
+        status = automatic_status(addon)
+        selection = policy(addon)
+        message = describe_status(
             xbmcvfs.translatePath(addon.getAddonInfo("profile")),
-            addon, AUTOMATIC_STATUS[automatic_status(addon)]))
+            addon, AUTOMATIC_STATUS[status])
+        if status == "needs_approval":
+            # This button only opens the separate confirmation; do not save here.
+            if dialog.yesno(lang(32101), message, nolabel=lang(32137), yeslabel=lang(32138)):
+                approve_automatic(addon, dialog, expected_selection=selection)
+        else:
+            dialog.textviewer(lang(32101), message)
     elif command == "authorize":
         approve_automatic(addon, dialog)
     else:

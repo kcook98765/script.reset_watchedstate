@@ -100,13 +100,49 @@ class EngineTests(unittest.TestCase):
     def test_menu_exposes_missing_approval_without_running(self):
         self.settings["dryrun"] = False
         self.dialog.select.return_value = 8
+        self.dialog.yesno.return_value = False
         self.addon.getLocalizedString = str
         self.mod.main(["menu"])
-        self.dialog.textviewer.assert_called_once_with("32101", "32105\n\n32133\n\n32111\n\n32117")
-        self.dialog.yesno.assert_not_called()
+        self.dialog.yesno.assert_called_once_with("32101", "32105\n\n32133\n\n32111\n\n32117",
+                                                 nolabel="32137", yeslabel="32138")
+        self.assertEqual(self.settings["auto_write_policy"], "")
         self.write.assert_not_called()
         self.assertFalse(list(self.base.iterdir()))
         self.collect.assert_not_called()
+
+    def test_status_action_requires_separate_confirmation(self):
+        self.settings["dryrun"] = False
+        self.dialog.yesno.side_effect = [True, False]
+        self.mod.main(["automatic_status"])
+        self.assertEqual(self.dialog.yesno.call_count, 2)
+        self.assertEqual(self.settings["auto_write_policy"], "")
+        self.dialog.yesno.reset_mock(side_effect=True)
+        self.dialog.yesno.side_effect = [True, True]
+        self.mod.main(["automatic_status"])
+        self.assertEqual(self.dialog.yesno.call_count, 2)
+        self.assertTrue(self.mod.automatic_ready(self.addon))
+        self.assertFalse(list(self.base.iterdir()))
+        self.write.assert_not_called()
+
+    def test_status_action_rejects_changed_filter(self):
+        self.settings["dryrun"] = False
+        def choose(*_, **__):
+            self.settings["numberofdays"] = 145
+            return True
+        self.dialog.yesno.side_effect = choose
+        self.mod.main(["automatic_status"])
+        self.dialog.yesno.assert_called_once()
+        self.dialog.ok.assert_called_once()
+        self.assertEqual(self.settings["auto_write_policy"], "")
+        self.write.assert_not_called()
+
+    def test_no_status_approval_button_for_preview_or_approved_mode(self):
+        self.mod.main(["automatic_status"])
+        self.permit()
+        self.mod.main(["automatic_status"])
+        self.dialog.yesno.assert_not_called()
+        self.assertEqual(self.dialog.textviewer.call_count, 2)
+        self.write.assert_not_called()
 
     def test_automatic_approval_is_explicit_reusable_and_does_not_run(self):
         self.settings.update(dryrun=False,mediascope=1,numberofdays=145)
