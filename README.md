@@ -164,12 +164,12 @@ maintenance is off by default.
 
 ### Automatic maintenance status
 
-This 0.0.9 example shows a run waiting because Dry run is off and automatic
+This example shows a scheduled run waiting because Dry run is off and automatic
 resets have not been authorized for the selected scope and cutoff. The
 status dialog is read-only. Turn on **Dry run** and select **OK** in settings
 to preview without granting write permission.
 
-![Kodi 21.3 status screen showing authorization, next due time, and the last automatic run](resources/screenshots/automatic-maintenance-status.png)
+![Kodi 21.3 status screen showing the saved filter, missing approval, blocked due time, and the last automatic run](resources/screenshots/automatic-maintenance-status.png)
 
 ## Development
 
