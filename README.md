@@ -37,31 +37,24 @@ maintenance** separately turns on unattended runs and is off by default.
 (hours)** schedules later runs while Kodi is open. Turning off the startup
 option does not turn off interval runs.
 
-For an EasyTV setup that should recycle older watched episodes:
+### Quick setup: preview first, then authorize
 
-1. Turn on **Activate** and **Dry run**, choose **TV episodes only**, and set
-   the cutoff to **21 days**.
-2. Under **Automatic maintenance**, enable automatic maintenance and **Run at
-   Kodi startup**. Start with a **30-second** delay and a **24-hour** repeat
-   interval. Keep **Defer while media is playing** on to wait until playback
-   ends. Select **OK** to save and close the settings window.
-3. The service checks saved settings about every 15 seconds. No restart is
-   needed to apply changes. To test startup itself, wait at least five minutes
-   after any recent automatic attempt, fully quit and reopen Kodi, then allow
-   for the startup delay and one service check. Check **Browse maintenance
-   history** in the maintenance menu for a dry run marked **startup** or
-   **scheduled**, rather than **manual**. The completion notification is
-   optional; turning it off does not disable the run. A dry run changes no
-   watched state, so there is nothing to restore.
-4. Only when you’re happy with the preview, reopen settings, turn **Dry run**
-   off, select **OK** to save, then choose **Authorize automatic resets** in the
-   maintenance menu and confirm **Yes**. No restart is needed to apply
-   authorization. Approval applies only to the current media scope and age
-   cutoff. After changing either,
-   authorize again or switch back to dry run. Approved automatic resets do
-   not show a confirmation dialog; manual resets still do. If a preview just
-   completed, authorizing does not force a second run: it follows your repeat
-   schedule or the next eligible startup.
+1. Open **Configure → Options**. Enable **Activate** and leave **Dry run**
+   on. For example, choose **TV episodes only** and set **Watched age cutoff
+   (days)** to **21**.
+2. Under **Automatic maintenance**, enable automatic maintenance. If you
+   want a run when Kodi starts, enable **Run at Kodi startup**. Start with a
+   **30-second** delay and a **24-hour** repeat interval. Keep **Defer while
+   media is playing** on. Select **OK** to save the settings.
+3. Open **Configure → Maintenance history → Open maintenance menu**. In
+   **Browse maintenance history**, look for a **Dry run** with a **startup**
+   or **scheduled** trigger. **Run now** can preview the filter sooner but is
+   a manual run and does not test the schedule.
+4. If the preview matches what you want, turn **Dry run** off and select
+   **OK**. Open **Automatic maintenance status** from the maintenance menu
+   and choose **Authorize…**. Review the saved media type and cutoff, then
+   select **Yes**. Cancel if either value is wrong. Opening status or
+   choosing **Details** does not grant approval.
 
 ### Three numbers that mean different things
 
@@ -75,65 +68,27 @@ For an EasyTV setup that should recycle older watched episodes:
 - **Maintenance history → Applied cutoff** shows the day setting actually used
   for that run. **Marked unwatched** is a count of items, not days.
 
-### What the approval message means
+### If a run doesn’t appear
 
-- **Confirming a manual run is not automatic approval.** The regular launch,
-  **Run now**, and **Run in background** are all manual. They can reset
-  matching items once, but they do not authorize future scheduled work or
-  advance the automatic timer.
-- If status says automatic changes are not approved, save your settings with
-  **OK** (including turning **Dry run** off), then go to **Configure →
-  Maintenance history → Open maintenance menu → Authorize automatic resets →
-  Yes**. Open status again to verify. This is required once for the saved
-  media type and number of days, not once per run or episode. Changing from
-  145 to 120 days, for example, requires fresh approval; a restart does not.
-- **Older than 145 days** is a stricter filter than **older than 120 days**,
-  so it can match fewer watched items. A real run marks matches unwatched.
-  It does not delete the videos or their Kodi library entries, and it leaves
-  resume points alone.
-- Authorization is not a Run Now button. An automatic preview and a real
-  automatic run share the repeat interval. If the schedule is already due
-  but waiting for approval, a later service check can run once eligible.
-  A manual run or a startup delay setting cannot supply approval.
+- **Not authorized:** A manual confirmation does not grant automatic
+  permission. Approve the saved filter once, not every run. Changing the
+  media type or age cutoff requires fresh approval. No restart is needed.
+- **Not due:** Automatic dry runs and real runs share the repeat interval.
+  If a preview finished at 7:00 PM and the interval is one hour, the normal
+  repeat is due at 8:00 PM or later. Approving at 7:05 PM does not restart
+  that clock or force a run. **Details** shows the next eligible time.
+- **Due but waiting:** Kodi must remain open. The service checks roughly
+  every 15 seconds, and playback can delay a run when deferral is on.
+  Wait for playback to stop and check status again. Notifications are
+  optional; **Browse maintenance history** shows whether a run completed.
+- **Testing startup:** To test the startup trigger specifically, wait at
+  least five minutes after the last recorded automatic attempt, fully quit
+  and reopen Kodi, then allow for the startup delay and a service check
+  with playback stopped. You don’t need to restart just to apply settings.
 
-### If a startup run doesn’t appear
-
-In **0.0.7**, a startup check with dry run off and no matching authorization
-could be skipped without a history entry or notification, yet still count
-against scheduling. A recorded attempt less than five minutes before Kodi
-restarts suppresses the next startup run. To retry on 0.0.7, check the
-settings above, leave dry run on (or explicitly authorize actual resets),
-give the last automatic attempt at least five minutes before restarting,
-then wait through the delay with playback stopped. **Run now** can verify
-the filter independently, but it doesn’t test automatic scheduling.
-
-Open **Configure → Maintenance history → Open maintenance menu →
-Automatic maintenance status**. It reports whether a run is eligible or
-waiting for approval, playback, or another prerequisite. In **0.0.10** it
-also shows the estimated due time and the last automatic run, including
-whether it was a dry run. A due time is not a guarantee: Kodi must remain
-open, the service checks roughly every 15 seconds, and active playback can
-defer the run. If the service has not reported yet, reopen status after a poll.
-Opening status never runs maintenance or grants permission. If approval is
-missing, choose **Authorize…** right there to review the saved filter, then
-select **Yes** in the separate confirmation. **Close**, **Back**, or **No**
-leaves approval unchanged. **Details** shows the schedule and last run. The
-**Authorize automatic resets** menu item is
-also available.
-
-Dry and real runs share the same repeat interval. For example, a 7:00 PM
-dry run with a one-hour interval normally makes the next repeat due at
-8:00 PM or later, even if you authorize real resets at 7:05 PM. A startup
-delay of one second still waits for the scheduler's next check. If you are
-testing that case, keep playback stopped until you have a history result.
-
-Avoid installing **0.0.8**: a label bug makes the read-only status command easy
-to confuse with the separate authorization action.
-
-Starting with **0.0.8**, a due startup run can wait for authorization,
-playback to end, or another run to finish without using up its chance.
-The five-minute restart guard still applies to recorded attempts. To verify
-a run actually completed, check **Browse maintenance history**.
+Avoid installing **0.0.8**, which had a misleading label for the status action.
+Use **Authorize automatic resets** in the maintenance menu if you prefer the
+separate command to the status shortcut.
 
 If it still doesn’t run, report the add-on and Kodi versions, device and OS,
 whether dry run was on or automatic writes were authorized, startup delay
