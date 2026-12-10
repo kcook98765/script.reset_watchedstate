@@ -172,6 +172,17 @@ class EngineTests(unittest.TestCase):
         self.assertFalse(self.mod.automatic_ready(self.addon))
         self.write.assert_not_called()
 
+    def test_history_distinguishes_applied_age_from_reset_count(self):
+        self.addon.getLocalizedString = lambda key: {
+            32078:"{} {} {} {}",32081:"{} cutoff {} matched {} reset {} skipped {} failed {} unverified {}",
+            32139:"History does not undo",32508:"TV episodes only"}.get(key,str(key))
+        j=self.journal()
+        j.finish(j.start("scheduled",False,["episode"],60),"completed")
+        self.mod.show_history(j,self.dialog,self.addon.getLocalizedString,last_only=True)
+        content=self.dialog.textviewer.call_args.args[1]
+        self.assertIn("TV episodes only cutoff 60 matched 0 reset 0",content)
+        self.assertIn("History does not undo",content)
+
     def test_automatic_playback_after_a_write_consumes_attempt(self):
         self.permit()
         self.collect.return_value = [self.item, dict(self.item, id=6)]

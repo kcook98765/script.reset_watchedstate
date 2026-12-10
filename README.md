@@ -63,6 +63,18 @@ For an EasyTV setup that should recycle older watched episodes:
    completed, authorizing does not force a second run: it follows your repeat
    schedule or the next eligible startup.
 
+### Three numbers that mean different things
+
+- **Options → Watched age cutoff (days)** is how old the last play must be.
+  Finish editing the number, then select **OK** in the main settings window to
+  save it. Choose and save the cutoff before opening the maintenance menu.
+  The approval confirmation repeats the saved number; cancel it if that number
+  is not the one you intended.
+- **Automatic maintenance → Repeat interval (hours)** is how often the service
+  can run. This does not change which items match.
+- **Maintenance history → Applied cutoff** shows the day setting actually used
+  for that run. **Marked unwatched** is a count of items, not days.
+
 ### What the approval message means
 
 - **Confirming a manual run is not automatic approval.** The regular launch,
@@ -128,6 +140,15 @@ and interval, whether playback was active, and the last history entry or
 status message if available. Redact private titles and paths.
 
 ## History, costs and compatibility
+
+History retention and storage limit only trim the local record of completed
+maintenance. History helps verify what was checked or changed; it is not an undo
+feature. Back up the Kodi video database before any large real reset. This add-on
+does not delete movies, episodes, their files or their library entries.
+
+Kodi may refresh home widgets as each title's watched state changes. Real writes
+are verified one item at a time; for a large cleanup, use a quieter time or let
+automatic maintenance wait until playback ends.
 
 The local journal records the original state before the reset and distinguishes
 verified results, skipped items, partial or interrupted work, and uncertain

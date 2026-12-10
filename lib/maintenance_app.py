@@ -313,14 +313,17 @@ def show_history(journal, dialog, lang, last_only=False):
     items = journal.list_items(row["run_id"])
     counts = {status: sum(i["status"] == status for i in items)
               for status in ("success", "skipped", "failed", "uncertain", "candidate", "pending")}
-    summary = lang(32081).format("/".join(row["scope"]), row["days"], len(items),
+    scope = tuple(row["scope"])
+    scope_label = next((lang(32507 + number) for number, kinds in SCOPES.items()
+                        if kinds == scope), "/".join(scope))
+    summary = lang(32081).format(scope_label, row["days"], len(items),
                                 counts["success"], counts["skipped"], counts["failed"], counts["uncertain"])
     lines = [lang(32082).format(i.get("label", i["id"]), i["status"],
                                i.get("playcount", ""), i.get("lastplayed") or "—") +
              (("\n" + lang(32092).format(i["observed"].get("playcount", "—"),
                                                i["observed"].get("lastplayed") or "—"))
               if i.get("observed") else "") for i in items]
-    dialog.textviewer(labels[index], summary + "\n\n" + "\n".join(lines))
+    dialog.textviewer(labels[index], summary + "\n\n" + lang(32139) + "\n\n" + "\n".join(lines))
 
 
 def main(args=None):

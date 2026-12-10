@@ -42,8 +42,8 @@ msgstr "Passende Filme anzeigen, ohne die Bibliothek zu ändern."
 
 #: Days help text
 msgctxt "#32009"
-msgid "Only watched items last played more than this many days ago match."
-msgstr "Nur gesehene Einträge berücksichtigen, die vor mehr als dieser Anzahl von Tagen abgespielt wurden."
+msgid "Only watched items last played more than this many days ago match. Select OK in the main settings window to save the cutoff. The repeat interval is separate."
+msgstr "Nur gesehene Einträge berücksichtigen, die vor mehr als dieser Anzahl von Tagen abgespielt wurden. Wählen Sie im Hauptfenster der Einstellungen OK, um die Änderung zu speichern. Das Wiederholungsintervall ist davon unabhängig."
 
 #: Preventdialog help text
 msgctxt "#32010"
@@ -55,8 +55,8 @@ msgid "Options"
 msgstr "Optionen"
 
 msgctxt "#32502"
-msgid "Number of days passed"
-msgstr "Anzahl der Tage"
+msgid "Watched age cutoff (days)"
+msgstr "Altersgrenze für Gesehen-Status (Tage)"
 
 msgctxt "#32503"
 msgid "Activate"
@@ -257,3 +257,19 @@ msgstr "Schließen"
 msgctxt "#32138"
 msgid "Authorize…"
 msgstr "Autorisieren…"
+
+msgctxt "#32081"
+msgid "Media type: {} | Applied cutoff: last played more than {} days ago\n\nMatched: {} | Marked unwatched: {} | Skipped: {} | Failed: {} | Unverified: {}"
+msgstr "Medientyp: {} | Verwendete Altersgrenze: zuletzt vor mehr als {} Tagen abgespielt\n\nTreffer: {} | Als ungesehen markiert: {} | Übersprungen: {} | Fehlgeschlagen: {} | Ungeprüft: {}"
+
+msgctxt "#32139"
+msgid "History is a record of what was checked or changed. It cannot undo a reset."
+msgstr "Der Verlauf zeigt, was geprüft oder geändert wurde. Eine Rücksetzung kann damit nicht rückgängig gemacht werden."
+
+msgctxt "#32140"
+msgid "How long completed history is kept for review. This does not change the cutoff for resetting watched status."
+msgstr "Wie lange abgeschlossene Läufe im Verlauf gespeichert werden. Dies ändert die Altersgrenze für Rücksetzungen nicht."
+
+msgctxt "#32141"
+msgid "Size limit for the local history when pruning completed runs. It does not limit or affect your media library."
+msgstr "Größenlimit für den lokalen Verlauf beim Löschen abgeschlossener Läufe. Die Medienbibliothek ist davon nicht betroffen."

@@ -42,7 +42,7 @@ msgstr ""
 
 #: Days help text
 msgctxt "#32009"
-msgid "Only watched items last played more than this many days ago match."
+msgid "Only watched items last played more than this many days ago match. Select OK in the main settings window to save the cutoff. The repeat interval is separate."
 msgstr ""
 
 #: Preventdialog help text
@@ -55,7 +55,7 @@ msgid "Options"
 msgstr ""
 
 msgctxt "#32502"
-msgid "Number of days passed"
+msgid "Watched age cutoff (days)"
 msgstr ""
 
 msgctxt "#32503"
@@ -195,7 +195,7 @@ msgid "Actual mode"
 msgstr ""
 
 msgctxt "#32081"
-msgid "Scope: {} | Age: {} days | Candidates: {} | Reset: {} | Skipped: {} | Failed: {} | Unverified: {}"
+msgid "Media type: {} | Applied cutoff: last played more than {} days ago\n\nMatched: {} | Marked unwatched: {} | Skipped: {} | Failed: {} | Unverified: {}"
 msgstr ""
 
 msgctxt "#32082"
@@ -388,4 +388,16 @@ msgstr ""
 
 msgctxt "#32138"
 msgid "Authorize…"
+msgstr ""
+
+msgctxt "#32139"
+msgid "History is a record of what was checked or changed. It cannot undo a reset."
+msgstr ""
+
+msgctxt "#32140"
+msgid "How long completed history is kept for review. This does not change the cutoff for resetting watched status."
+msgstr ""
+
+msgctxt "#32141"
+msgid "Size limit for the local history when pruning completed runs. It does not limit or affect your media library."
 msgstr ""
