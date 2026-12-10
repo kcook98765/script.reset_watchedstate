@@ -102,11 +102,39 @@ class EngineTests(unittest.TestCase):
         self.dialog.select.return_value = 8
         self.addon.getLocalizedString = str
         self.mod.main(["menu"])
-        self.dialog.textviewer.assert_called_once_with("32101", "32105\n\n32111\n\n32117")
+        self.dialog.textviewer.assert_called_once_with("32101", "32105\n\n32133\n\n32111\n\n32117")
         self.dialog.yesno.assert_not_called()
         self.write.assert_not_called()
         self.assertFalse(list(self.base.iterdir()))
         self.collect.assert_not_called()
+
+    def test_automatic_approval_is_explicit_reusable_and_does_not_run(self):
+        self.settings.update(dryrun=False,mediascope=1,numberofdays=145)
+        self.addon.getLocalizedString = lambda n: {32134:"Saved {} {}",32508:"Episodes"}.get(n, str(n))
+        self.mod.main(["authorize"])
+        self.dialog.yesno.assert_called_once()
+        self.dialog.ok.assert_called_once_with("Fixture", "Saved Episodes 145")
+        self.assertTrue(self.mod.automatic_ready(self.addon))
+        self.assertTrue(self.mod.automatic_ready(self.addon))
+        self.settings["numberofdays"]=120
+        self.assertFalse(self.mod.automatic_ready(self.addon))
+        self.write.assert_not_called()
+        self.assertFalse(list(self.base.iterdir()))
+
+    def test_approval_cancel_and_change_during_confirmation_fail_closed(self):
+        self.settings["dryrun"]=False
+        self.dialog.yesno.return_value=False
+        self.mod.main(["authorize"])
+        self.assertFalse(self.mod.automatic_ready(self.addon))
+        self.dialog.ok.assert_not_called()
+        def change(*_):
+            self.settings["numberofdays"]=23
+            return True
+        self.dialog.yesno.side_effect=change
+        self.mod.main(["authorize"])
+        self.dialog.ok.assert_called_once()
+        self.assertFalse(self.mod.automatic_ready(self.addon))
+        self.write.assert_not_called()
 
     def test_automatic_playback_after_a_write_consumes_attempt(self):
         self.permit()

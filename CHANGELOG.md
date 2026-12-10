@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Show the saved media type and day cutoff in automatic status, and distinguish
+  a due schedule from a run blocked by authorization or playback.
+- Explain how to authorize real automatic resets and confirm when approval was
+  saved, without starting a run or changing scheduling behavior.
+- Clarify that confirming a manual reset does not grant automatic permission,
+  and that resets mark entries unwatched rather than deleting media.
+
 ## 0.0.10
 
 - Show the next automatic due time, the current reason for waiting, and the last automatic run and mode.

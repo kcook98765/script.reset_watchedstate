@@ -63,6 +63,27 @@ For an EasyTV setup that should recycle older watched episodes:
    completed, authorizing does not force a second run: it follows your repeat
    schedule or the next eligible startup.
 
+### What the approval message means
+
+- **Confirming a manual run is not automatic approval.** The regular launch,
+  **Run now**, and **Run in background** are all manual. They can reset
+  matching items once, but they do not authorize future scheduled work or
+  advance the automatic timer.
+- If status says automatic changes are not approved, save your settings with
+  **OK** (including turning **Dry run** off), then go to **Configure →
+  Maintenance history → Open maintenance menu → Authorize automatic resets →
+  Yes**. Open status again to verify. This is required once for the saved
+  media type and number of days, not once per run or episode. Changing from
+  145 to 120 days, for example, requires fresh approval; a restart does not.
+- **Older than 145 days** is a stricter filter than **older than 120 days**,
+  so it can match fewer watched items. A real run marks matches unwatched.
+  It does not delete the videos or their Kodi library entries, and it leaves
+  resume points alone.
+- Authorization is not a Run Now button. An automatic preview and a real
+  automatic run share the repeat interval. If the schedule is already due
+  but waiting for approval, a later service check can run once eligible.
+  A manual run or a startup delay setting cannot supply approval.
+
 ### If a startup run doesn’t appear
 
 In **0.0.7**, a startup check with dry run off and no matching authorization

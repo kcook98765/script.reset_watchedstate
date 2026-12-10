@@ -14,10 +14,10 @@ from lib.maintenance_scheduler import AttemptState, Schedule, schedule_timing, r
 class StatusTests(TestCase):
     def setUp(self):
         d=tempfile.TemporaryDirectory();self.addCleanup(d.cleanup);self.path=Path(d.name)
-        self.values=dict(active=True,auto_enabled=True,auto_startup=True,auto_delay=1,
+        self.values=dict(mediascope=1,numberofdays=145,active=True,auto_enabled=True,auto_startup=True,auto_delay=1,
                          auto_interval_hours=1,auto_defer_playback=True,auto_notify=True)
         self.addon=SimpleNamespace(getSettingInt=self.values.__getitem__,getSettingBool=self.values.__getitem__,
-                         getLocalizedString=lambda n:{32114:'ETA:{}',32116:'LAST:{} {} {}'}.get(n,str(n)))
+                         getLocalizedString=lambda n:{32114:'ETA:{}',32116:'LAST:{} {} {}',32132:'BLOCKED ETA:{}',32133:'FILTER:{} {}'}.get(n,str(n)))
         self.properties={}
         self.clock=100
         gui=SimpleNamespace(Window=lambda _:SimpleNamespace(
@@ -30,9 +30,9 @@ class StatusTests(TestCase):
     def describe(self,n=32108):
         return self.status.describe_status(self.path,self.addon,n,now=lambda:10000,clock=lambda:self.clock)
     def test_fresh_profile_status_does_not_create_files(self):
-        self.assertEqual(self.describe(32105),'32105\n\n32111\n\n32117')
+        self.assertEqual(self.describe(32105),'32105\n\nFILTER:32508 145\n\n32111\n\n32117')
         self.observer.write(98,True,False)
-        self.assertEqual(self.describe(32105),'32105\n\n32113\n\n32117')
+        self.assertEqual(self.describe(32105),'32105\n\nFILTER:32508 145\n\n32131\n\n32117')
         self.assertFalse(list(self.path.iterdir()))
     def test_shared_interval_and_latest_auto_preview_manual_ignored(self):
         self.observer.write(30,False,False)
@@ -43,13 +43,23 @@ class StatusTests(TestCase):
         before={p.name:p.read_bytes() for p in self.path.iterdir()}
         expected=self.status.format_time(datetime.fromtimestamp(13599,timezone.utc))
         self.assertIn('ETA:'+expected,self.describe(32108))
+        self.assertIn('BLOCKED ETA:'+expected,self.describe(32105))
+        self.assertNotIn('BLOCKED ETA:',self.describe(32108))
         self.assertIn('32079 32122',self.describe(32108))
         self.assertIn('32079 32122',self.describe(32105))
         self.assertEqual(before,{p.name:p.read_bytes() for p in self.path.iterdir()})
     def test_due_while_paused_and_different_profile(self):
         self.observer.write(30,False,False);self.state.save(6000)
-        self.assertIn('32106\n\n32113',self.describe(32106))
+        self.assertIn('32106\n\nFILTER:32508 145\n\n32131',self.describe(32106))
+        self.assertIn('32113',self.describe(32108))
+        self.assertNotIn('32131',self.describe(32108))
         self.assertIsNone(self.status.Observer(self.path/'elsewhere',lambda:self.clock).read())
+    def test_inactive_status_does_not_promise_a_run(self):
+        self.values["active"]=False
+        self.observer.write(30,True,False)
+        self.assertIn("32110",self.describe(32102))
+        self.assertNotIn("32113",self.describe(32102))
+
     def test_stale_invalid_and_running(self):
         self.observer.write(30,False,True)
         self.assertIn('32112',self.describe())

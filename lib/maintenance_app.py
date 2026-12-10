@@ -286,7 +286,14 @@ def approve_automatic(addon, dialog):
     if dialog.yesno(title, lang(32075).format(lang(32507 + selection[0]), selection[1])):
         if (selection == policy(addon) and addon.getSettingBool("active")
                 and addon.getSettingBool("auto_enabled") and not addon.getSettingBool("dryrun")):
-            addon.setSettingString("auto_write_policy", fingerprint(selection))
+            value = fingerprint(selection)
+            addon.setSettingString("auto_write_policy", value)
+            if addon.getSettingString("auto_write_policy") == value:
+                dialog.ok(title, lang(32134).format(lang(32507 + selection[0]), selection[1]))
+            else:
+                dialog.ok(title, lang(32135))
+        else:
+            dialog.ok(title, lang(32136))
 
 
 def show_history(journal, dialog, lang, last_only=False):
